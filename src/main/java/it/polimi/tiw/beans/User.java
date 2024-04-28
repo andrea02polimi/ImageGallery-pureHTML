@@ -1,12 +1,12 @@
 package it.polimi.tiw.beans;
 
 public class User {
-	String username;
+	private String username;
 	//String password;
-	String email;
+	private String email;
 	
 	public void setUsername(String name) {
-		username = name;
+		this.username = name;
 	}
 	
 	public String getUsername() {
