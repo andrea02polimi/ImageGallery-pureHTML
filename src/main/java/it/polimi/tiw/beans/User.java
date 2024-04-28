@@ -2,7 +2,7 @@ package it.polimi.tiw.beans;
 
 public class User {
 	private String username;
-	private String digest;
+	private String password;
 	private String email;
 	
 	public void setUsername(String name) {
@@ -21,11 +21,11 @@ public class User {
 		return email;
 	}
 	
-	public String getDigest() {
-		return digest;
+	public String getPassword() {
+		return password;
 	}
 	
-	public void setDigest(String digest) {
-		this.digest = digest;
+	public void setPassword(String password) {
+		this.password = password;
 	}
 }
