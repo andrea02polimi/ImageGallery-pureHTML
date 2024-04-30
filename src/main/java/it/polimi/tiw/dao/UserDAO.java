@@ -27,10 +27,43 @@ public class UserDAO {
                     User user = new User();
                     user.setUsername(result.getString("username"));
                     user.setEmail(result.getString("mail"));
-                    //hashcode per la password???
+                    user.setPassword(result.getString("password"));
                     return user;
                 }
             }
+        }
+	}
+	
+	public int checkByUsername(String username) throws SQLException{
+		String query = "SELECT * FROM User WHERE username = ?";
+		try (PreparedStatement pstatement = connection.prepareStatement(query);) {
+            pstatement.setString(1, username);
+            try (ResultSet result = pstatement.executeQuery();) {
+                if (!result.isBeforeFirst()) // no results
+                    return -1;
+                else {
+                    return 0;
+                }
+            }
+        }
+	}
+	
+	public void registerUser(String username, String email, String password) throws SQLException{
+
+		String query = "INSERT INTO User ("
+			    + " username,"
+			    + " email,"
+			    + " password,"
+			    + " ) VALUES ("
+			    + "?, ?, ?)";
+		
+		try (PreparedStatement pstatement = connection.prepareStatement(query);) {
+			pstatement.setString(1, username);
+			pstatement.setString(2, email);
+			pstatement.setString(3, password);
+
+		    pstatement.executeUpdate();
+		    pstatement.close();
         }
 	}
 }
