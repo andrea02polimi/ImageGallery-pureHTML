@@ -17,18 +17,35 @@
 	            </div>
 			</nav>
 			<div class="container">
-				<h2 class="text-center">Home Page</h2>
+				<h2 class="text-center mt-3">Home Page</h2>
 				<br>
-				<div class="row justify-content-around">
-	                <div class="col-lg-4 col-sm-5">
+				<div class="row">
+					<div class="col-3 border rounded">
+						<h4 class="mb-3 mt-3">Load new Image</h4>
+						<form>
+							<input class="mb-3" placeholder="Insert image title">
+							<input class="mb-3"placeholder="Insert image description">
+							<input class="form-control mb-3" type="file" id="formFile">
+							<button type="button" class="btn btn-primary mb-3">Load Image</button>
+						</form>
+					</div>
+	                <div class="col-5">
 	                	<h3>Your Albums</h3>
+	                	<div class="container mb-3">
+	                		<form>
+		                		<div class="row">
+		                			<div class="col-7"><input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Album Title"></div>
+		                			<div class="col-5"><button type="button" class="btn btn-primary">Create Album</button></div>
+		                		</div>
+	                		</form>
+	                	</div>
 						<ul class="list-group list-group-flush">
 						  <li class="list-group-item">Album 1</li>
 						  <li class="list-group-item">Album 2</li>
 						  <li class="list-group-item">Album 3</li>
 						</ul>
 					</div>
-					<div class="col-lg-4 col-sm-5">
+					<div class="col-4">
 						<h3>Other users's Albums</h3>
 						<ul class="list-group list-group-flush">
 						  <li class="list-group-item">Album 1</li>
