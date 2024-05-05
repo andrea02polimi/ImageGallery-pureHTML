@@ -4,7 +4,7 @@ import java.util.Date;
 
 public class Album {
 	private int idAlbum;
-	private String albumTitle;
+	private String title;
 	private String user;
 	private Date date;
 	
@@ -16,12 +16,12 @@ public class Album {
 		return idAlbum;
 	}
 	
-	public void setAlbumTitle(String albumTitle) {
-		this.albumTitle = albumTitle;
+	public void setTitle(String albumTitle) {
+		this.title = albumTitle;
 	}
 	
-	public String getAlbumTitle() {
-		return albumTitle;
+	public String getTitle() {
+		return title;
 	}
 	
 	

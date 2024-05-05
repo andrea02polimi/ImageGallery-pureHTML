@@ -1,14 +1,118 @@
 package it.polimi.tiw.dao;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
 public class CellDAO {
 	
+	private Connection connection;
+	
+	public CellDAO(Connection connection) {
+		this.connection = connection;
+	}
+	
 	//questi metodi sono per la tabella Cell
-	public int addImageIntoAlbum(int idImage, int idAlbum, int position) {return 0;}
+	public int addImageIntoAlbum(int idImage, int idAlbum, int position) throws SQLException {
+		connection.setAutoCommit(false);
+		
+		
+		String query1 = "INSERT into Cell (idAlbum, idImage, position) VALUES(?, ?, 1)";
+		String query2 = "UPDATE Cell SET position = position + 1 where position > 1";
+        int code1 = 0;
+        int code2 = 0;
+        PreparedStatement pstatement1 = null;
+        PreparedStatement pstatement2 = null;
+        try {
+            pstatement1 = connection.prepareStatement(query1);
+            pstatement1.setInt(1, idImage);
+            pstatement1.setInt(2, idAlbum);
+            code1 = pstatement1.executeUpdate();
+            
+            pstatement2 = connection.prepareStatement(query2);
+            code2 = pstatement2.executeUpdate();            
+            
+            connection.commit();
+        } catch (SQLException e) {
+        	connection.rollback();
+            throw new SQLException(e);
+        } finally {
+        	connection.setAutoCommit(true);
+			if (pstatement1 != null) {
+				try {
+					pstatement1.close();
+				} catch (Exception e) {
+					throw e;
+				}
+			}
+			if (pstatement2 != null) {
+				try {
+					pstatement2.close();
+				} catch (Exception e) {
+					throw e;
+				}
+			}
+        }
+        return code1 + code2;
+	}
 		
 	//UPDATE Cell SET position = position - 1 WHERE position > ?
 	//e ? ci passo come parametro l'indice della posizione eliminata 
-	public int alignPositions(int deletedPosition) {return 0;}
+	public int alignPositions(int deletedPosition) throws SQLException {
+		String query = "UPDATE Cell SET position = position - 1 where position > ?";
+        int code = 0;
+        PreparedStatement pstatement = null;
+        try {
+            pstatement = connection.prepareStatement(query);
+            pstatement.setInt(1, deletedPosition);
+            code = pstatement.executeUpdate();
+        } catch (SQLException e) {
+            throw new SQLException(e);
+        } finally {
+            try {
+                if (pstatement != null) {
+                    pstatement.close();
+                }
+            } catch (Exception e1) {
+                System.out.println("add to album error");
+            }
+        }
+        return code;
+	}
 		
-	public int getPosition(int idImage, int idAlbum) {return 0;}
+	public int getPosition(int idImage, int idAlbum) throws SQLException {
+		String query = "SELECT position FROM Cell WHERE IdImage = ? AND idAlbum = ?";
+		ResultSet result = null;
+        PreparedStatement pstatement = null;
+        int position = 0;
+        try {
+            pstatement = connection.prepareStatement(query);
+            pstatement.setInt(1, idImage);
+            pstatement.setInt(2, idAlbum);
+            result = pstatement.executeQuery();
+            if (result.next()) {
+                position = result.getInt(position);
+            } 
+        } catch (SQLException e) {
+            throw new SQLException(e);
+        } finally {
+            try {
+                if (result != null) {
+                    result.close();
+                }
+            } catch (Exception e1) {
+                throw new SQLException(e1);
+            }
+            try {
+                if (pstatement != null) {
+                    pstatement.close();
+                }
+            } catch (Exception e2) {
+                throw new SQLException(e2);
+            }
+        }
+        return position;
+	}
 
 }

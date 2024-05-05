@@ -4,12 +4,8 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
 
 import it.polimi.tiw.beans.Image;
-import it.polimi.tiw.beans.Comment;
 
 public class ImageDAO {
 	private Connection connection;
@@ -18,8 +14,8 @@ public class ImageDAO {
 		this.connection = connection;
 	}
 	
-	public Image getImge(int idImage) throws SQLException{
-		String query = "SELECT * FROM Image WHERE idImage = ? "; // id image scritto cosi??
+	public Image getImage(int idImage) throws SQLException{
+		String query = "SELECT * FROM Image WHERE idImage = ? ";
 		try (PreparedStatement pstatement = connection.prepareStatement(query);) {
             pstatement.setLong(1, idImage);
             try (ResultSet result = pstatement.executeQuery();) {
@@ -29,10 +25,9 @@ public class ImageDAO {
                     result.next();
                     Image image = new Image();
                     image.setIdImage(result.getInt("idImage"));
-                    image.setPath(result.getString("path")); // nome degli attributi?
+                    image.setPath(result.getString("path")); 
                     image.setUser(result.getString("user"));
                     image.setTitle(result.getString("title"));
-                    //image.setDate(new Date(result.getString("date"))); da sistemare
                     image.setDescription(result.getString("description"));
                     return image;
                 }
@@ -40,44 +35,37 @@ public class ImageDAO {
         }
 	}
 	
-	public List<Comment> getComments(int idImage) throws SQLException{
-		String query = "SELECT * FROM Comment WHERE idImage = ?";
-		List<Comment> commentsList = new ArrayList<Comment>();
+	public void deleteImage(int idImage) throws SQLException{
+		String query = "DELETE FROM Image WHERE idImage = ?";
 		
 		try (PreparedStatement pstatement = connection.prepareStatement(query);) {
-            pstatement.setLong(1, idImage);
-            try (ResultSet result = pstatement.executeQuery();) {
-                if (!result.isBeforeFirst()) // no results, credential check failed
-                    return null;
-                else {
-                	
-                	while ( result.next() ) {
-                		Comment comment = new Comment();
-                		
-                		comment.setIdComment(result.getInt("id")); // nome attributi?
-                		comment.setIdImage(result.getInt("idImage"));
-                		comment.setText(result.getString("text"));
-                		comment.setUser(result.getString("user"));
-                		commentsList.add(comment);
-                    }
-                	return commentsList;
-                }
-            }
+            pstatement.setInt(1, idImage);
+            pstatement.executeUpdate();
         }
 	}
 	
-	public int deleteImage(int idImage) throws SQLException{
-		String query = "DELETE FROM Image WHERE idImage = ?"; // da fare la query
-		
-		try (PreparedStatement pstatement = connection.prepareStatement(query);) {
-            pstatement.setLong(1, idImage);
-            try (ResultSet result = pstatement.executeQuery();) {
-                if (!result.isBeforeFirst()) // no results, credential check failed
-                    return -1;  // ha senso?
-                else {
-                	return 0;
+	public int uploadImage(String user, String title, String description, String path) throws SQLException{
+		String query = "INSERT into Image (user, title, description, path) VALUES(?, ?, ?, ?)";
+        int rowsModified = 0;
+        PreparedStatement pstatement = null;
+        try {
+            pstatement = connection.prepareStatement(query);
+            pstatement.setString(1, user);
+            pstatement.setString(2, title);
+            pstatement.setString(3, description);
+            pstatement.setString(4, path);
+            rowsModified = pstatement.executeUpdate();
+        } catch (SQLException e) {
+            throw new SQLException(e);
+        } finally {
+            try {
+                if (pstatement != null) {
+                    pstatement.close();
                 }
+            } catch (Exception e1) {
+                throw e1;
             }
         }
+        return rowsModified;
 	}
 }

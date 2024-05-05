@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html xmlns:th="http://www.thymeleaf.org">
 	<head>
 		<meta charset="UTF-8">
 		<title>Gestore di immagini</title>
@@ -40,9 +40,10 @@
 	                		</form>
 	                	</div>
 						<ul class="list-group list-group-flush">
-						  <li class="list-group-item">Album 1</li>
+						  <!---<li class="list-group-item">Album 1</li>
 						  <li class="list-group-item">Album 2</li>
-						  <li class="list-group-item">Album 3</li>
+						  <li class="list-group-item">Album 3</li>--->
+						  <li class="list-group-item" th:each="album : ${my_albums}" th:text="${album.title}"></li>
 						</ul>
 					</div>
 					<div class="col-4">

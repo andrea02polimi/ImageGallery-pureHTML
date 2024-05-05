@@ -15,18 +15,25 @@ public class UserDAO {
 	}
 	
 	public User checkCredentials(String username, String password) throws SQLException{
-		String query = "SELECT * FROM User WHERE username = ? AND password =?";
+		String query = "SELECT username, email, password FROM User WHERE username = ? AND password =?";
 		try (PreparedStatement pstatement = connection.prepareStatement(query);) {
             pstatement.setString(1, username);
             pstatement.setString(2, password);
+            
+            System.out.println(username);
+            System.out.println(password);
+            
             try (ResultSet result = pstatement.executeQuery();) {
+            	
+            	System.out.println("ciaoiaociaociao");
+            	
                 if (!result.isBeforeFirst()) // no results, credential check failed
                     return null;
                 else {
                     result.next();
                     User user = new User();
                     user.setUsername(result.getString("username"));
-                    user.setEmail(result.getString("mail"));
+                    user.setEmail(result.getString("email"));
                     user.setPassword(result.getString("password"));
                     return user;
                 }
