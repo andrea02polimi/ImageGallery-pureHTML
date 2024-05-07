@@ -72,7 +72,7 @@ public class HomeRedirect extends HttpServlet{
 			// throw new ServletException(e);
 			//response.sendError(HttpServletResponse.SC_BAD_GATEWAY, "Failure in worker's project database extraction");
 		//}
-		String path = "/home.html";
+		String path = "/WEB-INF/home.html";
 		ServletContext servletContext = getServletContext();
 		final WebContext ctx = new WebContext(request, response, servletContext, request.getLocale());
 		ctx.setVariable("my_albums", my_albums);

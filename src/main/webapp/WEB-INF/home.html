@@ -12,7 +12,7 @@
 				<div class="container">
 					<a class="navbar-brand" href="">Gestore di Immagini</a>
 					<div class="btn-nav">
-	                	<a class="btn btn-danger btn-small navbar-btn" href="/register">Logout</a>
+	                	<a class="btn btn-danger btn-small navbar-btn" href="/ProgettoTIW2024-GestioneImmagini/Logout">Logout</a>
 	                </div>
 	            </div>
 			</nav>
@@ -32,10 +32,10 @@
 	                <div class="col-5">
 	                	<h3>Your Albums</h3>
 	                	<div class="container mb-3">
-	                		<form>
+	                		<form action="CreateAlbum" method="POST">
 		                		<div class="row">
-		                			<div class="col-7"><input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Album Title"></div>
-		                			<div class="col-5"><button type="button" class="btn btn-primary">Create Album</button></div>
+		                			<div class="col-7"><input type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Album Title" name="albumTitle"></div>
+		                			<div class="col-5"><button type="submit" class="btn btn-primary">Create Album</button></div>
 		                		</div>
 	                		</form>
 	                	</div>

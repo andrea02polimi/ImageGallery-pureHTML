@@ -65,7 +65,7 @@ public class AlbumDAO {
 	}
 	
 	public int createAlbum(String albumTitle, String username) throws SQLException{
-		String query = "INSERT into Album (albumTitle, user) VALUES (?, ?)";
+		String query = "INSERT into Album (title, user) VALUES (?, ?)";
 		int rowsModified = 0;
 		
 		PreparedStatement pstatement = null;
