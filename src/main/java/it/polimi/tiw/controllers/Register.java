@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.sql.Connection;
+import java.sql.SQLException;
 import java.util.Base64;
 import java.util.regex.Pattern;
 
@@ -21,6 +22,7 @@ import org.thymeleaf.templateresolver.ServletContextTemplateResolver;
 
 import javax.servlet.annotation.WebServlet;
 
+import it.polimi.tiw.dao.UserDAO;
 import it.polimi.tiw.utils.ConnectionHandler;
 import it.polimi.tiw.utils.Security;
 
@@ -68,12 +70,39 @@ public class Register extends HttpServlet{
 		}
 		
 		
-	
+		if (!checkEmailFormat(email)) {
+			response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Wrong email");
+		}
+		else {
+			if(pwd != rpwd) {
+				response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Second password is different from first");
+			}
+			else {
+				UserDAO userDAO = new UserDAO(connection);
+				try {
+					userDAO.registerUser(usrn, email, Security.hashPassword(pwd));
+				}catch(SQLException e) {
+					e.printStackTrace();
+					return;
+				}
+				String ctxpath = getServletContext().getContextPath();
+				String path = ctxpath + "/HomeRedirect";
+				response.sendRedirect(path);
+			}
+		}
 	}
 	
-	private boolean chackEmailFormat(String email){
+	private boolean checkEmailFormat(String email){
 		return Pattern.compile("^(?=.{1,64}@)[A-Za-z0-9_-]+(\\.[A-Za-z0-9_-]+)*@" 
 		        + "[^-][A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*(\\.[A-Za-z]{2,})$")
 				.matcher(email).matches();
+	}
+	
+	public void destroy() {
+		try {
+			ConnectionHandler.closeConnection(connection);
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
 	}
 }
