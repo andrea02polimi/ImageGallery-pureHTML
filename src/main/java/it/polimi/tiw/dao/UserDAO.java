@@ -57,12 +57,7 @@ public class UserDAO {
 	
 	public void registerUser(String username, String email, String password) throws SQLException{
 
-		String query = "INSERT INTO User ("
-			    + " username,"
-			    + " email,"
-			    + " password,"
-			    + " ) VALUES ("
-			    + "?, ?, ?)";
+		String query = "INSERT INTO User (username, email, password) VALUES (?, ?, ?)";
 		
 		try (PreparedStatement pstatement = connection.prepareStatement(query);) {
 			pstatement.setString(1, username);

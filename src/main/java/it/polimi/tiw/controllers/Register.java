@@ -1,11 +1,8 @@
 package it.polimi.tiw.controllers;
 
 import java.io.IOException;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
 import java.sql.Connection;
 import java.sql.SQLException;
-import java.util.Base64;
 import java.util.regex.Pattern;
 
 import javax.servlet.ServletContext;
@@ -20,8 +17,7 @@ import org.thymeleaf.TemplateEngine;
 import org.thymeleaf.templatemode.TemplateMode;
 import org.thymeleaf.templateresolver.ServletContextTemplateResolver;
 
-import javax.servlet.annotation.WebServlet;
-
+import it.polimi.tiw.beans.User;
 import it.polimi.tiw.dao.UserDAO;
 import it.polimi.tiw.utils.ConnectionHandler;
 import it.polimi.tiw.utils.Security;
@@ -59,6 +55,9 @@ public class Register extends HttpServlet{
 			pwd = StringEscapeUtils.escapeJava(request.getParameter("pwd"));
 			rpwd = StringEscapeUtils.escapeJava(request.getParameter("rpwd"));
 			
+			System.out.println(pwd);
+			System.out.println(rpwd);
+			
 			if (usrn == null || email == null || pwd == null || rpwd == null || usrn.isEmpty() || email.isEmpty() || pwd.isEmpty() || rpwd.isEmpty()) {
 				throw new Exception("Missing or empty credential value");
 			}
@@ -74,7 +73,7 @@ public class Register extends HttpServlet{
 			response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Wrong email");
 		}
 		else {
-			if(pwd != rpwd) {
+			if(!rpwd.equals(pwd)) {
 				response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Second password is different from first");
 			}
 			else {
@@ -86,6 +85,11 @@ public class Register extends HttpServlet{
 					return;
 				}
 				String ctxpath = getServletContext().getContextPath();
+				User u = new User();
+				u.setEmail(email);
+				u.setUsername(usrn);
+				u.setPassword(Security.hashPassword(pwd));
+				request.getSession().setAttribute("user", u);
 				String path = ctxpath + "/HomeRedirect";
 				response.sendRedirect(path);
 			}

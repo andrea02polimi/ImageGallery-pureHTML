@@ -2,11 +2,8 @@ package it.polimi.tiw.controllers;
 
 import java.io.IOException;
 
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
 import java.sql.Connection;
 import java.sql.SQLException;
-import java.util.Base64;
 
 import javax.servlet.ServletContext;
 import javax.servlet.ServletException;
