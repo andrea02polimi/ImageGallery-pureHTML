@@ -18,6 +18,7 @@
 			</nav>
 			<div class="container">
 				<h2 class="text-center mt-3">Home Page</h2>
+				<h5 class="text-center mt-3">Welcome back, <span th:text="${boss}">Guest</span>!</h5>
 				<br>
 				<div class="row">
 					<div class="col-3 border rounded">
@@ -43,15 +44,13 @@
 						  <!---<li class="list-group-item">Album 1</li>
 						  <li class="list-group-item">Album 2</li>
 						  <li class="list-group-item">Album 3</li>--->
-						  <li class="list-group-item" th:each="album : ${my_albums}" th:text="${album.title}"></li>
+						  <li class="list-group-item" th:each="album : ${my_albums}"> <a th:href="@{./AlbumRedirect(idAlbum=${album.getIdAlbum()})}"> <span th:text="${album.title}"> </span> </a> </li>
 						</ul>
 					</div>
 					<div class="col-4">
 						<h3>Other users's Albums</h3>
 						<ul class="list-group list-group-flush">
-						  <li class="list-group-item">Album 1</li>
-						  <li class="list-group-item">Album 2</li>
-						  <li class="list-group-item">Album 3</li>
+						  <li class="list-group-item" th:each="album : ${other_albums}" th:text="${album.title}"></li>
 						</ul>
 					</div>
 				</div>

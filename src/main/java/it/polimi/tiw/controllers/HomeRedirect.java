@@ -57,9 +57,11 @@ public class HomeRedirect extends HttpServlet{
 		
 		AlbumDAO albumDAO = new AlbumDAO(connection);
 		List<Album> my_albums = null;
+		List<Album> other_albums = null;
 		
 		try {
 			my_albums = albumDAO.getAlbumsByUser(u.getUsername(), false);
+			other_albums = albumDAO.getAlbumsByUser(u.getUsername(), true);
 		}catch(SQLException e) {
 			System.out.println("erroreeeeeeeeeeee");
 			System.out.println(e);
@@ -76,6 +78,8 @@ public class HomeRedirect extends HttpServlet{
 		ServletContext servletContext = getServletContext();
 		final WebContext ctx = new WebContext(request, response, servletContext, request.getLocale());
 		ctx.setVariable("my_albums", my_albums);
+		ctx.setVariable("other_albums", other_albums);
+		ctx.setVariable("boss", u.getUsername());
 		//ctx.setVariable("projects", projects);
 		templateEngine.process(path, ctx, response.getWriter());
 	}
