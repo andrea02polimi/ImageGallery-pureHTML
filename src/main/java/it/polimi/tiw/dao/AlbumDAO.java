@@ -61,6 +61,7 @@ public class AlbumDAO {
 				throw e2;
 			}
 		}	
+		System.out.println(albums);
 		return albums;
 	}
 	
