@@ -1,6 +1,7 @@
 package it.polimi.tiw.controllers;
 
 import java.io.IOException;
+
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.sql.Connection;
@@ -23,6 +24,8 @@ import org.thymeleaf.templateresolver.ServletContextTemplateResolver;
 import it.polimi.tiw.beans.User;
 import it.polimi.tiw.dao.UserDAO;
 import it.polimi.tiw.utils.ConnectionHandler;
+import it.polimi.tiw.utils.Security;
+
 
 @WebServlet("/Login")
 public class Login extends HttpServlet{
@@ -71,7 +74,7 @@ public class Login extends HttpServlet{
 		UserDAO usr = new UserDAO(connection);
 		User u = null;
 		try {
-			u = usr.checkCredentials(usrn, hashPassword(pwd));
+			u = usr.checkCredentials(usrn, Security.hashPassword(pwd));
 		} catch (SQLException e) {
 			// throw new ServletException(e); for debugging
 			response.sendError(HttpServletResponse.SC_BAD_GATEWAY, "Failure in database credential checking");
@@ -113,16 +116,4 @@ public class Login extends HttpServlet{
 			e.printStackTrace();
 		}
 	}
-	
-	private String hashPassword(String password) {
-        try {
-            MessageDigest digest = MessageDigest.getInstance("SHA-256");
-            digest.reset();
-            byte[] hashedBytes = digest.digest(password.getBytes());
-            return Base64.getEncoder().encodeToString(hashedBytes);
-        } catch (NoSuchAlgorithmException e) {
-            System.out.println("error while hashing the password");
-            return null;
-        }
-    }
 }
