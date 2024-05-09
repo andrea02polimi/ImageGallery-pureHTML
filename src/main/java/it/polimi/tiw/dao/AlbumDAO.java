@@ -88,4 +88,39 @@ public class AlbumDAO {
 		}
 		return rowsModified;
 	}
+	
+	public Album getAlbumByID(int idAlbum) throws SQLException {
+        Album album = new Album();
+        String query = "SELECT idAlbum, title, user FROM Album WHERE idAlbum = ?";
+        ResultSet result = null;
+        PreparedStatement pstatement = null;
+        try {
+            pstatement = connection.prepareStatement(query);
+            pstatement.setInt(1, idAlbum);
+            result = pstatement.executeQuery();
+            if (result.next()) {
+                album.setIdAlbum(idAlbum);
+                album.setTitle(result.getString("title"));
+                album.setUser(result.getString("user"));
+            }
+        } catch (SQLException e) {
+            throw new SQLException(e);
+        } finally {
+            try {
+                if (result != null) {
+                    result.close();
+                }
+            } catch (Exception e1) {
+                throw new SQLException(e1);
+            }
+            try {
+                if (pstatement != null) {
+                    pstatement.close();
+                }
+            } catch (Exception e2) {
+                throw new SQLException(e2);
+            }
+        }
+        return album;
+    }
 }

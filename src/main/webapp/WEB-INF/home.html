@@ -50,7 +50,7 @@
 					<div class="col-4">
 						<h3>Other users's Albums</h3>
 						<ul class="list-group list-group-flush">
-						  <li class="list-group-item" th:each="album : ${other_albums}" th:text="${album.title}"></li>
+						  <li class="list-group-item" th:each="album : ${other_albums}"> <a th:href="@{./AlbumRedirect(idAlbum=${album.getIdAlbum()})}"> <span th:text="${album.title}"> </span> </a></li>
 						</ul>
 					</div>
 				</div>

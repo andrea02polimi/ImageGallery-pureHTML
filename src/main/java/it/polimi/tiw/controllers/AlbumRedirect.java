@@ -16,6 +16,8 @@ import org.thymeleaf.context.WebContext;
 import org.thymeleaf.templatemode.TemplateMode;
 import org.thymeleaf.templateresolver.ServletContextTemplateResolver;
 
+import it.polimi.tiw.beans.Album;
+import it.polimi.tiw.dao.AlbumDAO;
 import it.polimi.tiw.utils.ConnectionHandler;
 
 @WebServlet("/AlbumRedirect")
@@ -41,9 +43,23 @@ public class AlbumRedirect extends HttpServlet{
 	}
 	
 	public void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException, ServletException{
+		AlbumDAO albumDAO = new AlbumDAO(connection);
+		
+		String album_id = request.getParameter("idAlbum");
+		String title = null;
+		
+		try {
+			Album album = albumDAO.getAlbumByID(Integer.parseInt(album_id));
+			title = album.getTitle();
+		} catch (NumberFormatException | SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		
 		String path = "/WEB-INF/album.html";
 		ServletContext servletContext = getServletContext();
 		final WebContext ctx = new WebContext(request, response, servletContext, request.getLocale());
+		ctx.setVariable("album_name", title);
 		templateEngine.process(path, ctx, response.getWriter());
 	}
 	

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html xmlns:th="http://www.thymeleaf.org">
 	<head>
 		<meta charset="UTF-8">
 		<title>Gestore di immagini</title>
@@ -18,14 +18,14 @@
 				      </div>
 				    </div>
 				    <div class="btn-nav">
-		               	<a class="btn btn-danger btn-small navbar-btn" href="/register">Logout</a>
+		               	<a class="btn btn-danger btn-small navbar-btn" href="/ProgettoTIW2024-GestioneImmagini/Logout">Logout</a>
 		            </div>
 				</div>
 			</nav>
 		
 			<div class="container">
 				<div class="row">
-					<h2 class="text-center mt-3">Album Name</h2>
+					<h2 class="text-center mt-3">Album Name: <span th:text="${album_name}">album_name</span> </h2>
 				</div>
 				<div class="row">
 				    <div class="col-1">Prec</div>
