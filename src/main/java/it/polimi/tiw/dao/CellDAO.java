@@ -14,24 +14,25 @@ public class CellDAO {
 	}
 	
 	//questi metodi sono per la tabella Cell
-	public int addImageIntoAlbum(int idImage, int idAlbum, int position) throws SQLException {
+	public int addImageIntoAlbum(int idImage, int idAlbum) throws SQLException {
 		connection.setAutoCommit(false);
 		
 		
 		String query1 = "INSERT into Cell (idAlbum, idImage, position) VALUES(?, ?, 1)";
-		String query2 = "UPDATE Cell SET position = position + 1 where position > 1";
+		String query2 = "UPDATE Cell SET position = position + 1 WHERE idAlbum = ? AND position >= 1";
         int code1 = 0;
         int code2 = 0;
         PreparedStatement pstatement1 = null;
         PreparedStatement pstatement2 = null;
         try {
+        	pstatement2 = connection.prepareStatement(query2);
+        	pstatement2.setInt(1, idAlbum);
+            code2 = pstatement2.executeUpdate();  
+        	
             pstatement1 = connection.prepareStatement(query1);
-            pstatement1.setInt(1, idImage);
-            pstatement1.setInt(2, idAlbum);
-            code1 = pstatement1.executeUpdate();
-            
-            pstatement2 = connection.prepareStatement(query2);
-            code2 = pstatement2.executeUpdate();            
+            pstatement1.setInt(1, idAlbum);
+            pstatement1.setInt(2, idImage);
+            code1 = pstatement1.executeUpdate();          
             
             connection.commit();
         } catch (SQLException e) {
