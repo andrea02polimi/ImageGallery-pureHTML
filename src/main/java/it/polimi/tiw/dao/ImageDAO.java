@@ -4,7 +4,10 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
+import it.polimi.tiw.beans.Album;
 import it.polimi.tiw.beans.Image;
 
 public class ImageDAO {
@@ -32,7 +35,13 @@ public class ImageDAO {
                     return image;
                 }
             }
-        }
+			catch (SQLException e){
+				throw e;
+			}
+		}
+		catch (SQLException e2){
+			throw e2;
+		}
 	}
 	
 	public void deleteImage(int idImage) throws SQLException{
@@ -67,5 +76,34 @@ public class ImageDAO {
             }
         }
         return rowsModified;
+	}
+	
+	public List<Image> getImagesByUsername(String username) throws SQLException{
+		
+		List<Image> images = new ArrayList<>();
+		
+		String query = "SELECT * FROM Image WHERE user = ? ";
+		
+		try (PreparedStatement pstatement = connection.prepareStatement(query);) {
+            pstatement.setString(1, username);
+            try (ResultSet result = pstatement.executeQuery();) {
+                if (!result.isBeforeFirst())
+                    return null;
+                else {
+                	
+                    while(result.next()) {
+                    	Image image = new Image();
+                        image.setIdImage(result.getInt("idImage"));
+                        image.setPath(result.getString("path")); 
+                        image.setUser(result.getString("user"));
+                        image.setTitle(result.getString("title"));
+                        image.setDescription(result.getString("description"));
+                        images.add(image);
+                    }
+                    
+                    return images;
+                }
+            }
+        }
 	}
 }
