@@ -3,6 +3,7 @@ package it.polimi.tiw.controllers;
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 
 import javax.servlet.ServletContext;
@@ -22,6 +23,7 @@ import it.polimi.tiw.beans.Album;
 import it.polimi.tiw.beans.Image;
 import it.polimi.tiw.beans.User;
 import it.polimi.tiw.dao.AlbumDAO;
+import it.polimi.tiw.dao.CellDAO;
 import it.polimi.tiw.dao.ImageDAO;
 import it.polimi.tiw.utils.ConnectionHandler;
 
@@ -60,6 +62,10 @@ public class AlbumRedirect extends HttpServlet{
 		ImageDAO imageDAO = new ImageDAO(connection);
 				
 		List<Image> images = null;
+		List<Image> albumImages = new ArrayList<>();
+		//List<Integer> imagesId = new ArrayList<>();
+		Image image = null;
+		int idImage = 0;
 				
 		try {
 			images = imageDAO.getImagesByUsername(user.getUsername());
@@ -68,8 +74,43 @@ public class AlbumRedirect extends HttpServlet{
 		}
 		
 		AlbumDAO albumDAO = new AlbumDAO(connection);
+		CellDAO cellDAO = new CellDAO(connection);
+		
+		int start_position = 1;
+		int hasnext = 0;
 		
 		String album_id = request.getParameter("idAlbum");
+		
+		/*try {
+			imagesId = cellDAO.getIdImagesByAlbum(Integer.parseInt(album_id));
+			for(int i = 0; i<imagesId.size(); i++) {
+				image = imageDAO.getImage(imagesId.get(i));
+				albumImages.add(image);
+			}
+		} catch (NumberFormatException | SQLException e1) {
+			// TODO Auto-generated catch block
+			e1.printStackTrace();
+		}*/
+		
+		String req_start_position = request.getParameter("start_position");
+		if(req_start_position != null && !req_start_position.equals("")) {//start position deve essere (5*n)+1, forse conviene fare partire la posizione da 0 così controlliamo che sia un multiplo di 5
+			start_position = Integer.parseInt(req_start_position);
+		}	
+		if(start_position+5<=albumImages.size()) {
+			hasnext=1;
+		}
+		
+		for(int i=0; i<5; i++) {
+			try {
+				idImage = cellDAO.getIdImageByPosition(start_position+i, Integer.parseInt(album_id));
+				image = imageDAO.getImage(idImage);
+				albumImages.add(image);
+			} catch (NumberFormatException | SQLException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+		}
+		
 		String title = null;
 		
 		try {
@@ -96,6 +137,9 @@ public class AlbumRedirect extends HttpServlet{
 		final WebContext ctx = new WebContext(request, response, servletContext, request.getLocale());
 		ctx.setVariable("album_name", title);
 		ctx.setVariable("images", images);
+		ctx.setVariable("start_position", start_position);
+		ctx.setVariable("hasnext", hasnext);
+		ctx.setVariable("album_images", albumImages);
 		
 		ctx.setVariable("testpath", test_path); // test
 		

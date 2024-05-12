@@ -28,14 +28,38 @@
 					<h2 class="text-center mt-3">Album Name: <span th:text="${album_name}">album_name</span> </h2>
 				</div>
 				<div class="row">
-				    <div class="col-1">Prec</div>
+				    <!--<div class="col-1">Prec</div>
 				    <!-- Sono solo dei placeholder -->
+				    <!-- 
 				    <div class="col-2"><img alt="" src="../../resources/img/img1.jpg" class="img-thumbnail"></div>
 				    <div class="col-2"><img alt="" src="../../resources/img/img2.jpg" class="img-thumbnail"></div>
 				    <div class="col-2"><img alt="" src="../../resources/img/img3.jpg" class="img-thumbnail"></div>
 				    <div class="col-2"><img alt="" src="../../resources/img/img4.jpg" class="img-thumbnail"></div>
 				    <div class="col-2"><img alt="" src="../../resources/img/img5.jpg" class="img-thumbnail"></div>
-				    <div class="col-1">Succ</div>
+				    
+				    <div class="col-1">Succ</div> -->
+				    
+				    <div class="col-1">
+       				 <a th:if="${start_position > 5}" th:href="@{./AlbumRedirect(album_id=${#httpServletRequest.getParameter('idAlbum')}, start_position=${start_position - 5})}">
+            			<button type="button" class="btn btn-primary">Prec</button>
+        			 </a>
+    				</div>
+    				
+    				
+    				<div th:each="image: ${album_images}" class="col-2">
+    				 <div th:if="${image!=null}">
+            			<a th:href="@{./ImageRedirect(idImage=${image.idImage})}">
+                			<img class="img-thumbnail" th:src="@{./GetImage(imagePath=${image.getPath()})}">
+            			</a>
+            		 </div>
+    				</div>
+				    
+    				<div class="col-1">
+        			 <a th:if="${hasnext==1}" th:href="@{./AlbumRedirect(album_id=${#httpServletRequest.getParameter('idAlbum')}, start_position=${start_position + 5})}">
+            			<button type="button" class="btn btn-primary">Succ</button>
+       				 </a>
+    				</div>
+				    
 			 	</div>
 			 	
 			 	<div class="row">

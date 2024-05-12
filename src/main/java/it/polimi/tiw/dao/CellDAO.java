@@ -4,6 +4,8 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class CellDAO {
 	
@@ -114,6 +116,74 @@ public class CellDAO {
             }
         }
         return position;
+	}
+	
+	public int getIdImageByPosition(int position, int idAlbum) throws SQLException {
+		String query = "SELECT idImage FROM Cell WHERE idAlbum = ? AND position = ?";
+		ResultSet result = null;
+		PreparedStatement pstatement = null;
+		int sol = 0;
+		try {
+            pstatement = connection.prepareStatement(query);
+            pstatement.setInt(1, idAlbum);
+            pstatement.setInt(2, position);
+            result = pstatement.executeQuery();
+            if (result.next()) {
+                sol = result.getInt("idImage");
+            } 
+        } catch (SQLException e) {
+            throw new SQLException(e);
+        } finally {
+            try {
+                if (result != null) {
+                    result.close();
+                }
+            } catch (Exception e1) {
+                throw new SQLException(e1);
+            }
+            try {
+                if (pstatement != null) {
+                    pstatement.close();
+                }
+            } catch (Exception e2) {
+                throw new SQLException(e2);
+            }
+        }
+        return sol;
+		
+	}
+	
+	public List<Integer> getIdImagesByAlbum(int idAlbum) throws SQLException {
+		String query = "SELECT idImage FROM Cell WHERE idAlbum = ?";
+		ResultSet result = null;
+		PreparedStatement pstatement = null;
+		List<Integer> sol = new ArrayList<>();
+		try {
+			pstatement = connection.prepareStatement(query);
+			pstatement.setInt(1, idAlbum);
+			result = pstatement.executeQuery();
+			while(result.next()) {
+				sol.add(result.getInt("idImage"));
+			}
+		}catch (SQLException e){
+			throw e;
+		}finally {
+			try {
+				if(result != null) {
+					result.close();
+				}
+			}catch (Exception e1) {
+				throw e1;
+			}
+			try {
+				if(pstatement != null) {
+					pstatement.close();
+				}
+			}catch (Exception e2) {
+				throw e2;
+			}
+		}	
+		return sol;
 	}
 
 }
