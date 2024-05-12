@@ -128,7 +128,7 @@ public class AlbumRedirect extends HttpServlet{
 		if(req_start_position != null && !req_start_position.equals("")) {//start position deve essere (5*n)+1, forse conviene fare partire la posizione da 0 così controlliamo che sia un multiplo di 5
 			start_position = Integer.parseInt(req_start_position);
 		}	
-		if(start_position+5<=albumImages.size()) {
+		if(start_position+5<=imagesId.size()) {
 			hasnext=1;
 		}
 		
