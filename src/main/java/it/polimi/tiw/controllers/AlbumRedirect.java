@@ -66,6 +66,8 @@ public class AlbumRedirect extends HttpServlet{
 		//List<Integer> imagesId = new ArrayList<>();
 		Image image = null;
 		int idImage = 0;
+		Boolean setVisible=false;
+		List<Album> albums = new ArrayList<>();
 				
 		try {
 			images = imageDAO.getImagesByUsername(user.getUsername());
@@ -80,6 +82,20 @@ public class AlbumRedirect extends HttpServlet{
 		int hasnext = 0;
 		
 		String album_id = request.getParameter("idAlbum");
+		
+		
+		try {
+			albums = albumDAO.getAlbumsByUser(user.getUsername(), false);
+			for(int i = 0; i<albums.size();i++) {
+				if(albums.get(i).getIdAlbum()==Integer.parseInt(album_id)) {
+					setVisible = true;
+				}
+			}
+		} catch (NumberFormatException | SQLException e1) {
+			// TODO Auto-generated catch block
+			e1.printStackTrace();
+		}
+		
 		
 		/*try {
 			imagesId = cellDAO.getIdImagesByAlbum(Integer.parseInt(album_id));
@@ -140,6 +156,7 @@ public class AlbumRedirect extends HttpServlet{
 		ctx.setVariable("start_position", start_position);
 		ctx.setVariable("hasnext", hasnext);
 		ctx.setVariable("album_images", albumImages);
+		ctx.setVariable("setVisible", setVisible);
 		
 		ctx.setVariable("testpath", test_path); // test
 		

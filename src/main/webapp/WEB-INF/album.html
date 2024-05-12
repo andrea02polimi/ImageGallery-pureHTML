@@ -52,6 +52,9 @@
                 			<img class="img-thumbnail" th:src="@{./GetImage(imagePath=${image.getPath()})}">
             			</a>
             		 </div>
+            		 <div th:if="${image==null}">
+            			 <div class="img-thumbnail empty-thumbnail"></div>
+    				 </div>
     				</div>
 				    
     				<div class="col-1">
@@ -62,7 +65,7 @@
 				    
 			 	</div>
 			 	
-			 	<div class="row">
+			 	<div class="row" th:if="${setVisible}">
 			 		<h3> Add your images to this album</h3> <!-- Solo se album è dell'utente -->
 			 		<!--<div class="card" style="max-width: 18rem;">
 					  <img class="card-img-top" th:src="@{${testpath}}" alt="Card image cap">
