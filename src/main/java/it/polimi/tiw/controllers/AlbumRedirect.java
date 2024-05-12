@@ -111,10 +111,12 @@ public class AlbumRedirect extends HttpServlet{
 		
 		try {
 			imagesId = cellDAO.getIdImagesByAlbum(Integer.parseInt(album_id));
-			for(int i=0; i<imagesId.size(); i++) {
-				for(int j=0; j<images.size(); j++) {
-					if(imagesId.get(i)==images.get(j).getIdImage()) {
-						images.remove(j);
+			if(setVisible) {
+				for(int i=0; i<imagesId.size(); i++) {
+					for(int j=0; j<images.size(); j++) {
+						if(imagesId.get(i)==images.get(j).getIdImage()) {
+							images.remove(j);
+						}
 					}
 				}
 			}

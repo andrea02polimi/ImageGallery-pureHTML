@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.sql.Connection;
 import java.sql.SQLException;
 
@@ -101,7 +102,8 @@ public class LoadImage extends HttpServlet{
 		try (InputStream fileContent = filePart.getInputStream()) {
 			// TODO: WHAT HAPPENS IF A FILE WITH THE SAME NAME ALREADY EXISTS?
 			
-			Files.copy(fileContent, file.toPath());
+			Files.copy(fileContent, file.toPath(), StandardCopyOption.REPLACE_EXISTING);
+			//Files.copy(fileContent, file.toPath());
 			System.out.println("File saved correctly!");
 
 		} catch (Exception e) {
