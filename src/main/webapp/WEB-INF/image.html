@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html xmlns:th="http://www.thymeleaf.org">
 	<head>
 		<meta charset="UTF-8">
 		<title>Gestore di immagini</title>
@@ -14,23 +14,23 @@
 			    
 			    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
 			      <div class="navbar-nav">
-			        <a class="nav-link" aria-current="page" href="#">> Home</a>
-			        <a class="nav-link" aria-current="page" href="#">> Nome Album</a>
+			        <a class="nav-link" aria-current="page" href="/ProgettoTIW2024-GestioneImmagini/HomeRedirect">> Home ></a>
+			        <a class="nav-link" aria-current="page" href="#" th:text="${nomeAlbum}">Nome Album</a>
 			      </div>
 			    </div>
 		        <div class="btn-nav">
-                	<a class="btn btn-danger btn-small navbar-btn" href="/register">Logout</a>
+                	<a class="btn btn-danger btn-small navbar-btn" href="/ProgettoTIW2024-GestioneImmagini/Logout">Logout</a>
                 </div>
 			</div>
 		</nav>
 		<div class="container">
 			<div class="row p-2 mt-3">
-				<div class="col-10"><h2>Titolo immagine</h2></div>
+				<div class="col-10"><h2 th:text="${imageTitle}">Titolo immagine</h2></div>
 				<div class="col-2">
 					<button type="button" class="btn btn-danger">Delete Image</button>
 				</div>
 			</div>
-			<img class="img-fluid" src="../resources/img/img6.jpg">
+			<img class="img-fluid" th:src="@{./GetImage(imagePath=${imagePath})}">
 			<div class="row p-2">
 				<div class="col-9">
 					<div class="row">

@@ -40,7 +40,7 @@
 				    <div class="col-1">Succ</div> -->
 				    
 				    <div class="col-1">
-       				 <a th:if="${start_position > 5}" th:href="@{./AlbumRedirect(album_id=${#httpServletRequest.getParameter('idAlbum')}, start_position=${start_position - 5})}">
+       				 <a th:if="${start_position > 5}" th:href="@{./AlbumRedirect(idAlbum=${#httpServletRequest.getParameter('idAlbum')}, start_position=${start_position - 5})}">
             			<button type="button" class="btn btn-primary">Prec</button>
         			 </a>
     				</div>
@@ -48,14 +48,14 @@
     				
     				<div th:each="image: ${album_images}" class="col-2">
     				 <div th:if="${image!=null}">
-            			<a th:href="@{./ImageRedirect(idImage=${image.idImage})}">
+            			<a th:href="@{./ImageRedirect(idImage=${image.idImage}, idAlbum=${#httpServletRequest.getParameter('idAlbum')}, imagePath=${image.getPath()})}">
                 			<img class="img-thumbnail" th:src="@{./GetImage(imagePath=${image.getPath()})}">
             			</a>
             		 </div>
     				</div>
 				    
     				<div class="col-1">
-        			 <a th:if="${hasnext==1}" th:href="@{./AlbumRedirect(album_id=${#httpServletRequest.getParameter('idAlbum')}, start_position=${start_position + 5})}">
+        			 <a th:if="${hasnext==1}" th:href="@{./AlbumRedirect(idAlbum=${#httpServletRequest.getParameter('idAlbum')}, start_position=${start_position + 5})}">
             			<button type="button" class="btn btn-primary">Succ</button>
        				 </a>
     				</div>
