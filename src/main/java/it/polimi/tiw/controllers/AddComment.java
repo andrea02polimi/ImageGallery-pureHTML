@@ -19,8 +19,10 @@ import org.thymeleaf.templatemode.TemplateMode;
 import org.thymeleaf.templateresolver.ServletContextTemplateResolver;
 
 import it.polimi.tiw.beans.Comment;
+import it.polimi.tiw.beans.Image;
 import it.polimi.tiw.beans.User;
 import it.polimi.tiw.dao.CommentDAO;
+import it.polimi.tiw.dao.ImageDAO;
 import it.polimi.tiw.utils.ConnectionHandler;
 
 @WebServlet("/AddComment")
@@ -57,8 +59,11 @@ public class AddComment extends HttpServlet{
 		User user = (User) s.getAttribute("user");
     	
     	CommentDAO commentDAO = new CommentDAO(connection);
+    	ImageDAO imageDAO = new ImageDAO(connection);
     	
+    	String imagePath = null;
     	List<Comment> comments = null;
+    	Image image = null;
     	
     	String imageId = null;
     	String comment = null;
@@ -66,9 +71,13 @@ public class AddComment extends HttpServlet{
     	imageId = request.getParameter("imageId");
     	comment = request.getParameter("comment");
     	
+    	int idImmagine = Integer.parseInt(imageId);
+    	
     	try {
 			commentDAO.createComment(user.getUsername(), comment, Integer.parseInt(imageId));
 			comments = commentDAO.getCommentsByImage(Integer.parseInt(imageId));
+			image = imageDAO.getImage(Integer.parseInt(imageId));
+			imagePath = image.getPath();
 		} catch (NumberFormatException | SQLException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
@@ -78,6 +87,8 @@ public class AddComment extends HttpServlet{
 		ServletContext servletContext = getServletContext();
 		final WebContext ctx = new WebContext(request, response, servletContext, request.getLocale());
 		ctx.setVariable("comments", comments);
+		ctx.setVariable("imagePath", imagePath);
+		ctx.setVariable("imageId", idImmagine);
 		
 		templateEngine.process(path, ctx, response.getWriter());
     	

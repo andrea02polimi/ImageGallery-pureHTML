@@ -28,7 +28,10 @@
 			<div class="row p-2 mt-3">
 				<div class="col-10"><h2 th:text="${imageTitle}">Titolo immagine</h2></div>
 				<div class="col-2">
-					<button type="button" class="btn btn-danger">Delete Image</button>
+				<form action="DeleteImage" method="POST">
+					<input type="hidden" name="imageId" th:value="${#httpServletRequest.getParameter('idImage')}">
+					<button type="submit" class="btn btn-danger">Delete Image</button>
+				</form>
 				</div>
 			</div>
 			<img class="img-fluid" th:src="@{./GetImage(imagePath=${imagePath})}">
@@ -38,14 +41,15 @@
 						<h3>Comments</h3>	
 					</div>
 					<!-- Per ogni commento -->
+					<div th:if="${comments!=null}">
 					<hr>
-					<div class="row">
-						<div class="col-1 text-muted">13:45</div>
-						<div class="col-2"><strong>Username</strong></div>
-						<div class="col-9">comment</div>
+					<div class="row" th:each="comment : ${comments}">
+						<div class="col-2"><strong th:text="${comment.getUser()}">Username</strong></div>
+						<div class="col-9" th:text="${comment.text}">comment</div>
+					</div>
 					</div>
 					<!-- Fino a qui -->
-					<hr>
+					<!--<hr>
 					<div class="row">
 						<div class="col-1 text-muted">13:46</div>
 						<div class="col-2"><strong>Username</strong></div>	
@@ -62,11 +66,15 @@
 						<div class="col-1 text-muted">13:48</div>
 						<div class="col-2"><strong>Username</strong></div>	
 						<div class="col-9">comment</div>
-					</div>
+					</div>-->
 				</div>
 				<div class="col-3 p-2">
-					<input type="comment" class="form-control" id="InputComment" placeholder="Type Comment">
-					<button type="button" class="btn btn-primary mt-2">Add Comment</button>
+				<form action="AddComment" method="POST">
+					<input type="text" name="comment" class="form-control" id="InputComment" placeholder="Type Comment">
+					<!-- <input type="hidden" name="imageId" th:value="${#httpServletRequest.getParameter('idImage')}">-->
+					<input type="hidden" name="imageId" th:value="${imageId}">
+					<button type="submit" class="btn btn-primary mt-2">Add Comment</button>
+				</form>
 				</div>
 			</div>
 			

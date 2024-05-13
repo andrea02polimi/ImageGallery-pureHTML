@@ -1,5 +1,81 @@
 package it.polimi.tiw.controllers;
 
-public class DeleteImage {
+import java.io.IOException;
+import java.sql.Connection;
+import java.sql.SQLException;
 
+import javax.servlet.ServletContext;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
+
+import org.thymeleaf.TemplateEngine;
+import org.thymeleaf.templatemode.TemplateMode;
+import org.thymeleaf.templateresolver.ServletContextTemplateResolver;
+
+import it.polimi.tiw.beans.User;
+import it.polimi.tiw.dao.ImageDAO;
+import it.polimi.tiw.utils.ConnectionHandler;
+
+@WebServlet("/DeleteImage")
+public class DeleteImage extends HttpServlet{
+
+	private static final long serialVersionUID = 1L;
+	private Connection connection;
+	private TemplateEngine templateEngine;
+	
+	public DeleteImage() {
+		super();
+	}
+	
+	public void init() throws ServletException {
+		ServletContext servletContext = getServletContext();
+		ServletContextTemplateResolver templateResolver = new ServletContextTemplateResolver(servletContext);
+		templateResolver.setTemplateMode(TemplateMode.HTML);
+		this.templateEngine = new TemplateEngine();
+		this.templateEngine.setTemplateResolver(templateResolver);
+		templateResolver.setSuffix(".html");
+		connection = ConnectionHandler.getConnection(getServletContext());
+	}
+	
+	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		String loginpath = getServletContext().getContextPath() + "/index.html";
+		HttpSession s = request.getSession();
+		if (s.isNew() || s.getAttribute("user") == null) {
+			response.sendRedirect(loginpath);
+			return;
+		}
+		
+		User user = (User) s.getAttribute("user");
+		String path = null;
+		
+		ImageDAO imageDAO = new ImageDAO(connection);
+		
+		String imageId = null;
+    	
+    	imageId = request.getParameter("imageId");
+    	
+    	try {
+    		//devo ritornare all'album, per farlo mi serve l'id dell'album a cui apparteneva prima l'immagine
+			imageDAO.deleteImage(Integer.parseInt(imageId));
+		} catch (NumberFormatException | SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+    	
+    	request.getSession().setAttribute("user", user);
+		path = getServletContext().getContextPath() + "/AlbumRedirect";
+		response.sendRedirect(path);
+	}
+	
+	public void destroy() {
+		try {
+			ConnectionHandler.closeConnection(connection);
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+	}
 }

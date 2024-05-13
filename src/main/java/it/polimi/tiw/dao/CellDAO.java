@@ -185,5 +185,4 @@ public class CellDAO {
 		}	
 		return sol;
 	}
-
 }

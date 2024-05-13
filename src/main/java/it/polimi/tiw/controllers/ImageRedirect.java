@@ -3,6 +3,7 @@ package it.polimi.tiw.controllers;
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.util.List;
 
 import javax.servlet.ServletContext;
 import javax.servlet.ServletException;
@@ -18,8 +19,10 @@ import org.thymeleaf.templatemode.TemplateMode;
 import org.thymeleaf.templateresolver.ServletContextTemplateResolver;
 
 import it.polimi.tiw.beans.Album;
+import it.polimi.tiw.beans.Comment;
 import it.polimi.tiw.beans.Image;
 import it.polimi.tiw.dao.AlbumDAO;
+import it.polimi.tiw.dao.CommentDAO;
 import it.polimi.tiw.dao.ImageDAO;
 import it.polimi.tiw.utils.ConnectionHandler;
 
@@ -56,10 +59,15 @@ public class ImageRedirect extends HttpServlet{
 		
 		AlbumDAO albumDAO = new AlbumDAO(connection);
 		ImageDAO imageDAO = new ImageDAO(connection);
+		CommentDAO commentDAO = new CommentDAO(connection);
 		
 		String album_id = request.getParameter("idAlbum");
 		String image_id = request.getParameter("idImage");
 		String imagePath = request.getParameter("imagePath");
+		
+		int idImage = Integer.parseInt(image_id);
+		
+		List<Comment> comments = null;
 		
 		String albumTitle = null;
 		String imageTitle = null;
@@ -69,6 +77,8 @@ public class ImageRedirect extends HttpServlet{
 			Image image = imageDAO.getImage(Integer.parseInt(image_id));
 			albumTitle = album.getTitle();
 			imageTitle = image.getTitle();
+			
+			comments = commentDAO.getCommentsByImage(Integer.parseInt(image_id));
 		} catch (NumberFormatException | SQLException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
@@ -82,6 +92,9 @@ public class ImageRedirect extends HttpServlet{
 		ctx.setVariable("nomeAlbum", albumTitle);
 		ctx.setVariable("imageTitle", imageTitle);
 		ctx.setVariable("imagePath", imagePath);
+		
+		ctx.setVariable("comments", comments);
+		ctx.setVariable("imageId", idImage);
 		
 		templateEngine.process(path, ctx, response.getWriter());
 	}

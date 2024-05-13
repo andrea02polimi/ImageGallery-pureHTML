@@ -25,7 +25,7 @@ public class CommentDAO {
 			pstatement = connection.prepareStatement(query);
 			pstatement.setInt(1, idImage);
 			pstatement.setString(2, content);
-			pstatement.setString(2, author);
+			pstatement.setString(3, author);
 			rowsModified = pstatement.executeUpdate();
 		}catch(SQLException e) {
 			throw new SQLException(e);
@@ -44,7 +44,7 @@ public class CommentDAO {
 	
 	public List<Comment> getCommentsByImage(int idImage) throws SQLException{
 		List<Comment> comments = new ArrayList<Comment>();
-		String query = "SELECT text, user FROM Comment WHERE idImage = ? ORDER BY time DESC";
+		String query = "SELECT text, user FROM Comment WHERE idImage = ? ORDER BY idComment DESC";
 		
 		ResultSet result = null;
 		PreparedStatement pstatement = null;
