@@ -3,9 +3,11 @@ package it.polimi.tiw.controllers;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.math.BigInteger;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
+import java.security.MessageDigest;
 import java.sql.Connection;
 import java.sql.SQLException;
 
@@ -19,6 +21,7 @@ import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import javax.servlet.http.Part;
 
+import org.apache.commons.io.FilenameUtils;
 import org.apache.commons.lang.StringEscapeUtils;
 import org.thymeleaf.TemplateEngine;
 import org.thymeleaf.templatemode.TemplateMode;
@@ -27,6 +30,7 @@ import org.thymeleaf.templateresolver.ServletContextTemplateResolver;
 import it.polimi.tiw.beans.User;
 import it.polimi.tiw.dao.ImageDAO;
 import it.polimi.tiw.utils.ConnectionHandler;
+import it.polimi.tiw.utils.Security;
 
 @WebServlet("/LoadImage")
 @MultipartConfig
@@ -98,11 +102,27 @@ public class LoadImage extends HttpServlet{
 		System.out.println("Output path: " + imagePath);
 
 		File file = new File(imagePath);
+		
+		String newPath = null;
 
 		try (InputStream fileContent = filePart.getInputStream()) {
 			// TODO: WHAT HAPPENS IF A FILE WITH THE SAME NAME ALREADY EXISTS?
 			
-			Files.copy(fileContent, file.toPath(), StandardCopyOption.REPLACE_EXISTING);
+			Files.copy(fileContent, file.toPath());
+
+			byte[] data = Files.readAllBytes(Paths.get(imagePath));
+
+			byte[] hash = MessageDigest.getInstance("SHA-256").digest(data);
+
+			String checksum = new BigInteger(1, hash).toString(16);
+
+			String newname = (Security.hashPassword(checksum + title + username + description)).replace("/", "-").replace("\\", "_");
+			
+			newPath = folderPath + newname + "." + FilenameUtils.getExtension(fileName);
+
+			File destination = new File(newPath);
+
+			file.renameTo(destination);
 			//Files.copy(fileContent, file.toPath());
 			System.out.println("File saved correctly!");
 
@@ -114,7 +134,7 @@ public class LoadImage extends HttpServlet{
 		ImageDAO imageDAO = new ImageDAO(connection);
 		
 		try {
-			imageDAO.uploadImage(username, title, description, imagePath);
+			imageDAO.uploadImage(username, title, description, newPath);
 		} catch(SQLException e) {
 			e.printStackTrace();
 			return;
