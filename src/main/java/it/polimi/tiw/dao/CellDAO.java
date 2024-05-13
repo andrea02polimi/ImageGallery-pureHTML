@@ -219,34 +219,4 @@ public class CellDAO {
 		}	
 		return sol;
 	}
-
-	public int removeImage(int deleteImageId) throws SQLException{
-		String query = "DELETE FROM Cell WHERE idImage = ?";
-        int code = 0;
-        PreparedStatement pstatement = null;
-        try {
-            pstatement = connection.prepareStatement(query);
-            pstatement.setInt(1, deleteImageId);
-            code = pstatement.executeUpdate();
-            if(code!=0)
-            {
-                System.out.println("Deleting rows");
-            }
-            else if(code==0)
-            {
-                System.out.println("deleted");
-            }
-        } catch (SQLException e) {
-            throw new SQLException(e);
-        } finally {
-            try {
-                if (pstatement != null) {
-                    pstatement.close();
-                }
-            } catch (Exception e1) {
-                System.out.println("Cell removeImage error");
-            }
-        }
-        return code;
-	}
 }

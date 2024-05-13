@@ -73,7 +73,6 @@ public class DeleteImage extends HttpServlet{
         		cellDAO.alignPositions(imgPos, album);
     		}
     		
-    		cellDAO.removeImage(Integer.parseInt(albumId));
     		//devo ritornare all'album, per farlo mi serve l'id dell'album a cui apparteneva prima l'immagine
 			imageDAO.deleteImage(Integer.parseInt(imageId));
 		
