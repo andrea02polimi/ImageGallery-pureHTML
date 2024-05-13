@@ -3,6 +3,7 @@ package it.polimi.tiw.controllers;
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.util.List;
 
 import javax.servlet.ServletContext;
 import javax.servlet.ServletException;
@@ -17,6 +18,7 @@ import org.thymeleaf.templatemode.TemplateMode;
 import org.thymeleaf.templateresolver.ServletContextTemplateResolver;
 
 import it.polimi.tiw.beans.User;
+import it.polimi.tiw.dao.CellDAO;
 import it.polimi.tiw.dao.ImageDAO;
 import it.polimi.tiw.utils.ConnectionHandler;
 
@@ -53,17 +55,29 @@ public class DeleteImage extends HttpServlet{
 		String path = null;
 		
 		ImageDAO imageDAO = new ImageDAO(connection);
+		CellDAO cellDAO = new CellDAO(connection);
 		
 		String imageId = null;
 		String albumId = null;
+		
     	
     	imageId = request.getParameter("imageId");
     	albumId = request.getParameter("albumId");
     	
     	try {
+ 
+    		List<Integer> albums = cellDAO.getIdAlbumsByImage(Integer.parseInt(imageId));
+    		
+    		for(int album : albums) {
+    			int imgPos = cellDAO.getPosition(Integer.parseInt(imageId), album);
+        		cellDAO.alignPositions(imgPos, album);
+    		}
+    		
+    		cellDAO.removeImage(Integer.parseInt(albumId));
     		//devo ritornare all'album, per farlo mi serve l'id dell'album a cui apparteneva prima l'immagine
 			imageDAO.deleteImage(Integer.parseInt(imageId));
-		} catch (NumberFormatException | SQLException e) {
+		
+    	} catch (NumberFormatException | SQLException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}

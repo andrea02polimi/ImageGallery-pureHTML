@@ -17,8 +17,8 @@ public class CellDAO {
 	
 	//questi metodi sono per la tabella Cell
 	public int addImageIntoAlbum(int idImage, int idAlbum) throws SQLException {
+
 		connection.setAutoCommit(false);
-		
 		
 		String query1 = "INSERT into Cell (idAlbum, idImage, position) VALUES(?, ?, 1)";
 		String query2 = "UPDATE Cell SET position = position + 1 WHERE idAlbum = ? AND position >= 1";
@@ -62,13 +62,14 @@ public class CellDAO {
 		
 	//UPDATE Cell SET position = position - 1 WHERE position > ?
 	//e ? ci passo come parametro l'indice della posizione eliminata 
-	public int alignPositions(int deletedPosition) throws SQLException {
-		String query = "UPDATE Cell SET position = position - 1 where position > ?";
+	public int alignPositions(int deletedPosition, int albumId) throws SQLException {
+		String query = "UPDATE Cell SET position = position - 1 where position > ? AND idAlbum = ?";
         int code = 0;
         PreparedStatement pstatement = null;
         try {
             pstatement = connection.prepareStatement(query);
             pstatement.setInt(1, deletedPosition);
+            pstatement.setInt(2, albumId);
             code = pstatement.executeUpdate();
         } catch (SQLException e) {
             throw new SQLException(e);
@@ -78,7 +79,7 @@ public class CellDAO {
                     pstatement.close();
                 }
             } catch (Exception e1) {
-                System.out.println("add to album error");
+                System.out.println("alignPosition error");
             }
         }
         return code;
@@ -95,7 +96,7 @@ public class CellDAO {
             pstatement.setInt(2, idAlbum);
             result = pstatement.executeQuery();
             if (result.next()) {
-                position = result.getInt(position);
+                position = result.getInt(1);
             } 
         } catch (SQLException e) {
             throw new SQLException(e);
@@ -184,5 +185,68 @@ public class CellDAO {
 			}
 		}	
 		return sol;
+	}
+	
+	public List<Integer> getIdAlbumsByImage(int idImage) throws SQLException {
+		String query = "SELECT idAlbum FROM Cell WHERE idImage = ?";
+		ResultSet result = null;
+		PreparedStatement pstatement = null;
+		List<Integer> sol = new ArrayList<>();
+		try {
+			pstatement = connection.prepareStatement(query);
+			pstatement.setInt(1, idImage);
+			result = pstatement.executeQuery();
+			while(result.next()) {
+				sol.add(result.getInt("idAlbum"));
+			}
+		}catch (SQLException e){
+			throw e;
+		}finally {
+			try {
+				if(result != null) {
+					result.close();
+				}
+			}catch (Exception e1) {
+				throw e1;
+			}
+			try {
+				if(pstatement != null) {
+					pstatement.close();
+				}
+			}catch (Exception e2) {
+				throw e2;
+			}
+		}	
+		return sol;
+	}
+
+	public int removeImage(int deleteImageId) throws SQLException{
+		String query = "DELETE FROM Cell WHERE idImage = ?";
+        int code = 0;
+        PreparedStatement pstatement = null;
+        try {
+            pstatement = connection.prepareStatement(query);
+            pstatement.setInt(1, deleteImageId);
+            code = pstatement.executeUpdate();
+            if(code!=0)
+            {
+                System.out.println("Deleting rows");
+            }
+            else if(code==0)
+            {
+                System.out.println("deleted");
+            }
+        } catch (SQLException e) {
+            throw new SQLException(e);
+        } finally {
+            try {
+                if (pstatement != null) {
+                    pstatement.close();
+                }
+            } catch (Exception e1) {
+                System.out.println("Cell removeImage error");
+            }
+        }
+        return code;
 	}
 }

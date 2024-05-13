@@ -155,17 +155,6 @@ public class AlbumRedirect extends HttpServlet{
 			e.printStackTrace();
 		}
 		
-		// per test------------------
-		String test_path = null;
-		
-		try {
-			test_path = imageDAO.getImage(1).getPath();
-		} catch (SQLException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-		// ---------------------------
-		
 		String path = "/WEB-INF/album.html";
 		ServletContext servletContext = getServletContext();
 		final WebContext ctx = new WebContext(request, response, servletContext, request.getLocale());
@@ -175,8 +164,6 @@ public class AlbumRedirect extends HttpServlet{
 		ctx.setVariable("hasnext", hasnext);
 		ctx.setVariable("album_images", albumImages);
 		ctx.setVariable("setVisible", setVisible);
-		
-		ctx.setVariable("testpath", test_path); // test
 		
 		templateEngine.process(path, ctx, response.getWriter());
 	}
