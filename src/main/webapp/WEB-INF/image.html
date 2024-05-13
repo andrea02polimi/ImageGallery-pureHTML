@@ -30,6 +30,7 @@
 				<div class="col-2">
 				<form action="DeleteImage" method="POST">
 					<input type="hidden" name="imageId" th:value="${#httpServletRequest.getParameter('idImage')}">
+					<input type="hidden" name="albumId" th:value="${albumId}">
 					<button type="submit" class="btn btn-danger">Delete Image</button>
 				</form>
 				</div>

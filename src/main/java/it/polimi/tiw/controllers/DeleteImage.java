@@ -55,8 +55,10 @@ public class DeleteImage extends HttpServlet{
 		ImageDAO imageDAO = new ImageDAO(connection);
 		
 		String imageId = null;
+		String albumId = null;
     	
     	imageId = request.getParameter("imageId");
+    	albumId = request.getParameter("albumId");
     	
     	try {
     		//devo ritornare all'album, per farlo mi serve l'id dell'album a cui apparteneva prima l'immagine
@@ -67,7 +69,7 @@ public class DeleteImage extends HttpServlet{
 		}
     	
     	request.getSession().setAttribute("user", user);
-		path = getServletContext().getContextPath() + "/AlbumRedirect";
+		path = getServletContext().getContextPath() + "/AlbumRedirect?idAlbum=" + albumId;
 		response.sendRedirect(path);
 	}
 	

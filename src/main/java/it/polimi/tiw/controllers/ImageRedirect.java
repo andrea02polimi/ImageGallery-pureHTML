@@ -72,12 +72,14 @@ public class ImageRedirect extends HttpServlet{
 		String albumTitle = null;
 		String imageTitle = null;
 		
+		int albumId = 0;
+		
 		try {
 			Album album = albumDAO.getAlbumByID(Integer.parseInt(album_id));
 			Image image = imageDAO.getImage(Integer.parseInt(image_id));
 			albumTitle = album.getTitle();
 			imageTitle = image.getTitle();
-			
+			albumId = album.getIdAlbum();
 			comments = commentDAO.getCommentsByImage(Integer.parseInt(image_id));
 		} catch (NumberFormatException | SQLException e) {
 			// TODO Auto-generated catch block
@@ -95,6 +97,8 @@ public class ImageRedirect extends HttpServlet{
 		
 		ctx.setVariable("comments", comments);
 		ctx.setVariable("imageId", idImage);
+		
+		ctx.setVariable("albumId", albumId);
 		
 		templateEngine.process(path, ctx, response.getWriter());
 	}
