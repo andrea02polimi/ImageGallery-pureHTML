@@ -1,6 +1,7 @@
 package it.polimi.tiw.controllers;
 
 import java.io.File;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.sql.Connection;
@@ -32,9 +33,34 @@ public class ErrorRedirect extends HttpServlet{
 		templateResolver.setSuffix(".html");
 	}
 	
-	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		String errorMessage = request.getParameter("errorMessage");
+	protected void doGet(HttpServletRequest request,
+            HttpServletResponse response) throws ServletException, IOException {
+        processError(request, response);
+    }
+
+    protected void doPost(HttpServletRequest request,
+            HttpServletResponse response) throws ServletException, IOException {
+        processError(request, response);
+    }
+	
+	protected void processError(HttpServletRequest request, HttpServletResponse response) throws IOException {
+		String errorMessage = null;
 		
+		Throwable throwable = (Throwable) request.getAttribute("javax.servlet.error.exception");
+        Integer statusCode = (Integer) request.getAttribute("javax.servlet.error.status_code");
+        String servletName = (String) request.getAttribute("javax.servlet.error.servlet_name");
+        if (servletName == null) {
+            servletName = "Unknown";
+        }
+        String requestUri = (String) request.getAttribute("javax.servlet.error.request_uri");
+        if (requestUri == null) {
+            requestUri = "Unknown";
+        }    
+        
+        errorMessage = "Servlet " + servletName + 
+                " has thrown an exception " + throwable.getClass().getName() +
+                " : " + throwable.getMessage();
+        		
 		String path = "/WEB-INF/error.html";
 		ServletContext servletContext = getServletContext();
 		final WebContext ctx = new WebContext(request, response, servletContext, request.getLocale());
@@ -44,3 +70,5 @@ public class ErrorRedirect extends HttpServlet{
 	}
 
 }
+
+

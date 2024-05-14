@@ -25,4 +25,9 @@
     <param-name>uploadPath</param-name>
     <param-value>/Users/andreazhang/Documents/TIWuploads/</param-value>
   </context-param>
+
+	<error-page>
+	  <exception-type>java.lang.Throwable</exception-type>
+	  <location>/ErrorRedirect</location>
+	</error-page>
 </web-app>
