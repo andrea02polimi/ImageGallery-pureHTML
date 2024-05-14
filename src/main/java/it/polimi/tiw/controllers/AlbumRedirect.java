@@ -65,7 +65,7 @@ public class AlbumRedirect extends HttpServlet{
 		List<Image> albumImages = new ArrayList<>();
 		List<Integer> imagesId = new ArrayList<>();
 		Image image = null;
-		int idImage = 0;
+		//int idImage = 0;
 		Boolean setVisible=false;
 		List<Album> albums = new ArrayList<>();
 				
@@ -78,7 +78,8 @@ public class AlbumRedirect extends HttpServlet{
 		AlbumDAO albumDAO = new AlbumDAO(connection);
 		CellDAO cellDAO = new CellDAO(connection);
 		
-		int start_position = 1;
+		int start_position = 1; 
+
 		int hasnext = 0;
 		
 		String album_id = request.getParameter("idAlbum");
@@ -95,18 +96,6 @@ public class AlbumRedirect extends HttpServlet{
 			// TODO Auto-generated catch block
 			e1.printStackTrace();
 		}
-		
-		
-		/*try {
-			imagesId = cellDAO.getIdImagesByAlbum(Integer.parseInt(album_id));
-			for(int i = 0; i<imagesId.size(); i++) {
-				image = imageDAO.getImage(imagesId.get(i));
-				albumImages.add(image);
-			}
-		} catch (NumberFormatException | SQLException e1) {
-			// TODO Auto-generated catch block
-			e1.printStackTrace();
-		}*/
 		
 		
 		try {
@@ -134,7 +123,7 @@ public class AlbumRedirect extends HttpServlet{
 			hasnext=1;
 		}
 		
-		for(int i=0; i<5; i++) {
+		/*for(int i=0; i<5; i++) {
 			try {
 				idImage = cellDAO.getIdImageByPosition(start_position+i, Integer.parseInt(album_id));
 				image = imageDAO.getImage(idImage);
@@ -143,7 +132,24 @@ public class AlbumRedirect extends HttpServlet{
 				// TODO Auto-generated catch block
 				e.printStackTrace();
 			}
+		}*/
+		
+		List<Image> sortedImagesList = null;
+		try {
+			sortedImagesList = imageDAO.getSortedImagesList(Integer.parseInt(album_id));
+		} catch (SQLException e1) {
+			// TODO Auto-generated catch block
+			e1.printStackTrace();
 		}
+		int n = (sortedImagesList.size()%5) + 1;
+		while(sortedImagesList.size()<=5*n) {
+			sortedImagesList.add(null);
+		}
+		for(int i=0; i<5; i++) {
+			image = sortedImagesList.get(start_position + i - 1);
+			albumImages.add(image);
+		}
+		
 		
 		String title = null;
 		

@@ -138,4 +138,44 @@ public class ImageDAO {
         }
 		return sol;
 	}
+	
+	public List<Image> getSortedImagesList(int idAlbum) throws SQLException{
+		String query = "SELECT I.idImage, user, title, date, description, path FROM Image I JOIN Cell C ON I.idImage = C.idImage WHERE idAlbum = ? ORDER BY date DESC";
+		List<Image> sol = new ArrayList<>();
+		ResultSet result = null;
+        PreparedStatement pstatement = null;
+        try {
+        	pstatement = connection.prepareStatement(query);
+        	pstatement.setInt(1, idAlbum);
+			result = pstatement.executeQuery();
+        	while(result.next()) {
+				Image image = new Image();
+				image.setDate(result.getDate("date"));
+				image.setDescription(result.getString("description"));
+				image.setIdImage(result.getInt("idImage"));
+				image.setPath(result.getString("path"));
+				image.setTitle(result.getString("title"));
+				image.setUser(result.getString("user"));
+				sol.add(image);
+			}
+        } catch (SQLException e) {
+            throw new SQLException(e);
+        } finally {
+            try {
+                if (result != null) {
+                    result.close();
+                }
+            } catch (Exception e1) {
+                throw new SQLException(e1);
+            }
+            try {
+                if (pstatement != null) {
+                    pstatement.close();
+                }
+            } catch (Exception e2) {
+                throw new SQLException(e2);
+            }
+        }
+		return sol;
+	}
 }
