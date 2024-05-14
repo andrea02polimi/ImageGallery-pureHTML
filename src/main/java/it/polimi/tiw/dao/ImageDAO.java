@@ -105,4 +105,37 @@ public class ImageDAO {
             }
         }
 	}
+
+	public String getUserOfImage(int idImage) throws SQLException {
+		String query = "SELECT user FROM Image WHERE idImage = ?";
+		String sol = null;
+		ResultSet result = null;
+        PreparedStatement pstatement = null;
+        try {
+            pstatement = connection.prepareStatement(query);
+            pstatement.setInt(1, idImage);
+            result = pstatement.executeQuery();
+            if (result.next()) {
+                sol = result.getString("user"); 
+            }
+        } catch (SQLException e) {
+            throw new SQLException(e);
+        } finally {
+            try {
+                if (result != null) {
+                    result.close();
+                }
+            } catch (Exception e1) {
+                throw new SQLException(e1);
+            }
+            try {
+                if (pstatement != null) {
+                    pstatement.close();
+                }
+            } catch (Exception e2) {
+                throw new SQLException(e2);
+            }
+        }
+		return sol;
+	}
 }

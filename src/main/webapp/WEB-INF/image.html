@@ -28,10 +28,15 @@
 			<div class="row p-2 mt-3">
 				<div class="col-10"><h2 th:text="${imageTitle}">Titolo immagine</h2></div>
 				<div class="col-2">
-				<form action="DeleteImage" method="POST">
+				<!-- <form action="DeleteImage" method="POST">
 					<input type="hidden" name="imageId" th:value="${#httpServletRequest.getParameter('idImage')}">
 					<input type="hidden" name="albumId" th:value="${albumId}">
 					<button type="submit" class="btn btn-danger">Delete Image</button>
+				</form>-->
+				<form action="DeleteImage" method="POST">
+    				<input type="hidden" name="imageId" th:value="${#httpServletRequest.getParameter('idImage')}">
+    				<input type="hidden" name="albumId" th:value="${albumId}">
+    				<button type="submit" class="btn btn-danger" th:if="${canDelete}">Delete Image</button>
 				</form>
 				</div>
 			</div>

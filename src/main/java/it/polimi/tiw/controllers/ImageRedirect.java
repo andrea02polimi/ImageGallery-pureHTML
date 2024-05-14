@@ -21,6 +21,7 @@ import org.thymeleaf.templateresolver.ServletContextTemplateResolver;
 import it.polimi.tiw.beans.Album;
 import it.polimi.tiw.beans.Comment;
 import it.polimi.tiw.beans.Image;
+import it.polimi.tiw.beans.User;
 import it.polimi.tiw.dao.AlbumDAO;
 import it.polimi.tiw.dao.CommentDAO;
 import it.polimi.tiw.dao.ImageDAO;
@@ -55,6 +56,8 @@ public class ImageRedirect extends HttpServlet{
 			return;
 		}
 		
+		User user = (User) s.getAttribute("user");
+		Boolean canDelete = false;
 		
 		
 		AlbumDAO albumDAO = new AlbumDAO(connection);
@@ -81,6 +84,15 @@ public class ImageRedirect extends HttpServlet{
 			imageTitle = image.getTitle();
 			albumId = album.getIdAlbum();
 			comments = commentDAO.getCommentsByImage(Integer.parseInt(image_id));
+			
+			String userWhoDeleteAlbum = albumDAO.getUserOfAlbum(Integer.parseInt(album_id));
+			String userWhoDeleteImage = imageDAO.getUserOfImage(Integer.parseInt(image_id));
+			
+			if(user.getUsername().contentEquals(userWhoDeleteImage) && user.getUsername().contentEquals(userWhoDeleteAlbum)) {
+				canDelete = true;
+			}
+			
+			
 		} catch (NumberFormatException | SQLException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
@@ -99,6 +111,8 @@ public class ImageRedirect extends HttpServlet{
 		ctx.setVariable("imageId", idImage);
 		
 		ctx.setVariable("albumId", albumId);
+		
+		ctx.setVariable("canDelete", canDelete);
 		
 		templateEngine.process(path, ctx, response.getWriter());
 	}
