@@ -67,11 +67,14 @@ public class AddComment extends HttpServlet{
     	
     	String imageId = null;
     	String comment = null;
+    	String albumId = null;
     	
     	imageId = request.getParameter("imageId");
     	comment = request.getParameter("comment");
+    	albumId = request.getParameter("albumId");
     	
     	int idImmagine = Integer.parseInt(imageId);
+    	int idAlbum = Integer.parseInt(albumId);
     	
     	try {
 			commentDAO.createComment(user.getUsername(), comment, Integer.parseInt(imageId));
@@ -83,14 +86,19 @@ public class AddComment extends HttpServlet{
 			e.printStackTrace();
 		}
     	
-    	String path = "/WEB-INF/image.html";
-		ServletContext servletContext = getServletContext();
-		final WebContext ctx = new WebContext(request, response, servletContext, request.getLocale());
-		ctx.setVariable("comments", comments);
-		ctx.setVariable("imagePath", imagePath);
-		ctx.setVariable("imageId", idImmagine);
+    	//String path = "/WEB-INF/image.html";
+		//ServletContext servletContext = getServletContext();
+		//final WebContext ctx = new WebContext(request, response, servletContext, request.getLocale());
+		//ctx.setVariable("comments", comments);
+		//ctx.setVariable("imagePath", imagePath);
+		//ctx.setVariable("imageId", idImmagine);
+		//ctx.setVariable("albumId", idAlbum);
 		
-		templateEngine.process(path, ctx, response.getWriter());
+		//templateEngine.process(path, ctx, response.getWriter());
+		
+    	String ctxpath = getServletContext().getContextPath();
+		String path = ctxpath + "/ImageRedirect?idImage=" + imageId + "&" + "idAlbum=" + albumId + "&" + "imagePath=" + imagePath;
+		response.sendRedirect(path);
     	
     }
     
