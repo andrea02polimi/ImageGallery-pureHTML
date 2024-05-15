@@ -56,6 +56,8 @@ public class ImageRedirect extends HttpServlet{
 			return;
 		}
 		
+		String errorMsg = (String) s.getAttribute("errorMsg");
+
 		User user = (User) s.getAttribute("user");
 		Boolean canDelete = false;
 		
@@ -106,14 +108,14 @@ public class ImageRedirect extends HttpServlet{
 		ctx.setVariable("nomeAlbum", albumTitle);
 		ctx.setVariable("imageTitle", imageTitle);
 		ctx.setVariable("imagePath", imagePath);
-		
 		ctx.setVariable("comments", comments);
 		ctx.setVariable("imageId", idImage);
-		
 		ctx.setVariable("albumId", albumId);
-		
 		ctx.setVariable("canDelete", canDelete);
-		
+		if (!(errorMsg == null || errorMsg.isEmpty())) {
+			ctx.setVariable("errorMsg", errorMsg);
+			s.removeAttribute("errorMsg");
+		}
 		templateEngine.process(path, ctx, response.getWriter());
 	}
 	

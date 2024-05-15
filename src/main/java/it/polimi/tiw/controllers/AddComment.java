@@ -76,6 +76,10 @@ public class AddComment extends HttpServlet{
     	int idImmagine = Integer.parseInt(imageId);
     	int idAlbum = Integer.parseInt(albumId);
     	
+    	if (comment == null || comment.isEmpty()) {
+    		s.setAttribute("errorMsg", "Comment cannot be empty");
+    	}
+    	
     	try {
 			commentDAO.createComment(user.getUsername(), comment, Integer.parseInt(imageId));
 			comments = commentDAO.getCommentsByImage(Integer.parseInt(imageId));

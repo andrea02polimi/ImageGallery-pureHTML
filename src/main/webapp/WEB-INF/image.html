@@ -81,6 +81,7 @@
 					<input type="hidden" name="imageId" th:value="${imageId}">
 					<input type="hidden" name="albumId" th:value="${albumId}">
 					<button type="submit" class="btn btn-primary mt-2">Add Comment</button>
+					<p style="white-space: pre" class="text-danger mt-2" th:text="${errorMsg}"></p>
 				</form>
 				</div>
 			</div>
