@@ -115,7 +115,7 @@ public class LoadImage extends HttpServlet{
 
 			String checksum = new BigInteger(1, hash).toString(16);
 
-			String newname = (Security.hashPassword(checksum + title + username + description)).replace("/", "-").replace("\\", "_");
+			String newname = (Security.hashPassword(checksum + title + username + description)).replace("/", "").replace("\\", "").replace("+", "").replace("=", "");
 			
 			newPath = folderPath + newname + "." + FilenameUtils.getExtension(fileName);
 
