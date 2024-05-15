@@ -54,6 +54,7 @@ public class HomeRedirect extends HttpServlet{
 			return;
 		} 
 		User u = (User) s.getAttribute("user");
+		String errorMsg = (String) s.getAttribute("errorMsg");
 		
 		AlbumDAO albumDAO = new AlbumDAO(connection);
 		List<Album> my_albums = null;
@@ -80,7 +81,10 @@ public class HomeRedirect extends HttpServlet{
 		ctx.setVariable("my_albums", my_albums);
 		ctx.setVariable("other_albums", other_albums);
 		ctx.setVariable("boss", u.getUsername());
-		//ctx.setVariable("projects", projects);
+		if (!(errorMsg == null || errorMsg.isEmpty())) {
+			ctx.setVariable("errorMsg", errorMsg);
+			s.removeAttribute("errorMsg");
+		}
 		templateEngine.process(path, ctx, response.getWriter());
 	}
 

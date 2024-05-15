@@ -19,6 +19,7 @@ import org.thymeleaf.templateresolver.ServletContextTemplateResolver;
 
 import it.polimi.tiw.beans.User;
 import it.polimi.tiw.dao.AlbumDAO;
+import it.polimi.tiw.dao.UserDAO;
 import it.polimi.tiw.utils.ConnectionHandler;
 
 @WebServlet("/CreateAlbum")
@@ -50,6 +51,8 @@ public class CreateAlbum extends HttpServlet{
 			response.sendRedirect(loginpath);
 			return;
 		}
+		String errorMessage = "";
+		boolean invalidInput = false;
 	
 		String username = null;
 		String albumTitle = null;
@@ -61,18 +64,38 @@ public class CreateAlbum extends HttpServlet{
 		System.out.println(username);
 		System.out.println(albumTitle);
 		
+		UserDAO userDAO = new UserDAO(connection);
 		AlbumDAO albumDAO = new AlbumDAO(connection);
 		
-		//TODO controllo correttezza dei dati, in caso forward to a un error page
-		
 		try {
-			albumDAO.createAlbum(albumTitle, username);
+			if (userDAO.checkByUsername(username) != 0) {
+				errorMessage = errorMessage + "Invalid Username";
+				invalidInput = true;
+			}
+			if (albumTitle == null || albumTitle.isEmpty()) {
+				errorMessage = errorMessage + "Album title cannot be empty";
+				invalidInput = true;
+			}
+			
 		}catch(SQLException e) {
 			e.printStackTrace();
 			return;
 		}
+		
+		
+		try {
+			if (!invalidInput) {
+				albumDAO.createAlbum(albumTitle, username);
+			}
+		} catch (SQLException e) {
+			response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Error Creating Album");
+		}
+		
 		String ctxpath = getServletContext().getContextPath();
 		String path = ctxpath + "/HomeRedirect";
+		if (invalidInput) {
+			session.setAttribute("errorMsg", errorMessage);
+		}
 		response.sendRedirect(path);
 	}
 	
