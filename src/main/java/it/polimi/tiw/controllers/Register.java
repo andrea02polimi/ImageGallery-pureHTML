@@ -14,6 +14,7 @@ import javax.servlet.http.HttpServletResponse;
 
 import org.apache.commons.lang.StringEscapeUtils;
 import org.thymeleaf.TemplateEngine;
+import org.thymeleaf.context.WebContext;
 import org.thymeleaf.templatemode.TemplateMode;
 import org.thymeleaf.templateresolver.ServletContextTemplateResolver;
 
@@ -44,55 +45,57 @@ public class Register extends HttpServlet{
 	}
 	
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		
+		String errorMessage = "";
+		boolean wrongInput = false;
+		
 		String email = null;
 		String usrn = null;
 		String pwd = null;
 		String rpwd = null;
-		
-		try {
-			usrn = StringEscapeUtils.escapeJava(request.getParameter("username"));
-			email = StringEscapeUtils.escapeJava(request.getParameter("email"));
-			pwd = StringEscapeUtils.escapeJava(request.getParameter("pwd"));
-			rpwd = StringEscapeUtils.escapeJava(request.getParameter("rpwd"));
 			
-			System.out.println(pwd);
-			System.out.println(rpwd);
-			
-			if (usrn == null || email == null || pwd == null || rpwd == null || usrn.isEmpty() || email.isEmpty() || pwd.isEmpty() || rpwd.isEmpty()) {
-				throw new Exception("Missing or empty credential value");
-			}
-
-		} catch (Exception e) {
-			// for debugging only e.printStackTrace();
-			response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Missing credential value");
-			return;
+		usrn = StringEscapeUtils.escapeJava(request.getParameter("username"));
+		email = StringEscapeUtils.escapeJava(request.getParameter("email"));
+		pwd = StringEscapeUtils.escapeJava(request.getParameter("pwd"));
+		rpwd = StringEscapeUtils.escapeJava(request.getParameter("rpwd"));
+				
+		if (usrn == null || email == null || pwd == null || rpwd == null || usrn.isEmpty() || email.isEmpty() || pwd.isEmpty() || rpwd.isEmpty()) {
+			errorMessage = errorMessage + "Missing credential value\n";
+			wrongInput = true;
 		}
-		
-		
-		if (!checkEmailFormat(email)) {
-			response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Wrong email");
+	
+		if (email != null && !checkEmailFormat(email)) {
+			errorMessage = errorMessage + "Invalid email\n";
+			wrongInput = true;
+		}
+		if(!rpwd.equals(pwd)) {
+			errorMessage = errorMessage + "Second password is different from first";
+			wrongInput = true;
+		}
+		if(!wrongInput){
+			UserDAO userDAO = new UserDAO(connection);
+			try {
+				userDAO.registerUser(usrn, email, Security.hashPassword(pwd));
+			}catch(SQLException e) {
+				e.printStackTrace();
+				return;
+			}
+			String ctxpath = getServletContext().getContextPath();
+			User u = new User();
+			u.setEmail(email);
+			u.setUsername(usrn);
+			u.setPassword(Security.hashPassword(pwd));
+			request.getSession().setAttribute("user", u);
+			String path = ctxpath + "/HomeRedirect";
+			response.sendRedirect(path);
 		}
 		else {
-			if(!rpwd.equals(pwd)) {
-				response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Second password is different from first");
-			}
-			else {
-				UserDAO userDAO = new UserDAO(connection);
-				try {
-					userDAO.registerUser(usrn, email, Security.hashPassword(pwd));
-				}catch(SQLException e) {
-					e.printStackTrace();
-					return;
-				}
-				String ctxpath = getServletContext().getContextPath();
-				User u = new User();
-				u.setEmail(email);
-				u.setUsername(usrn);
-				u.setPassword(Security.hashPassword(pwd));
-				request.getSession().setAttribute("user", u);
-				String path = ctxpath + "/HomeRedirect";
-				response.sendRedirect(path);
-			}
+			String path;
+			ServletContext servletContext = getServletContext();
+			final WebContext ctx = new WebContext(request, response, servletContext, request.getLocale());
+			ctx.setVariable("errorMsgRegister", errorMessage);
+			path = "/index.html";
+			templateEngine.process(path, ctx, response.getWriter());
 		}
 	}
 	

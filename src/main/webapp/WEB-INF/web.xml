@@ -37,6 +37,11 @@
 	</error-page>
 	
 	<error-page>
+	  <error-code>405</error-code>
+	  <location>/ErrorRedirect</location>
+	</error-page>
+	
+	<error-page>
 	  <exception-type>java.lang.Throwable</exception-type>
 	  <location>/ErrorRedirect</location>
 	</error-page>
