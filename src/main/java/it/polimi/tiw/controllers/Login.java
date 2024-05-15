@@ -49,7 +49,9 @@ public class Login extends HttpServlet{
 	//}
 
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		// obtain and escape params
+		
+		boolean missingCredentials = false;
+		
 		String usrn = null;
 		String pwd = null;
 		
@@ -59,7 +61,7 @@ public class Login extends HttpServlet{
 			pwd = StringEscapeUtils.escapeJava(request.getParameter("pwd"));
 			
 			if (usrn == null || pwd == null || usrn.isEmpty() || pwd.isEmpty()) {
-				throw new Exception("Missing or empty credential value");
+				missingCredentials = true;
 			}
 
 		} catch (Exception e) {
@@ -87,7 +89,12 @@ public class Login extends HttpServlet{
 		if (u == null) {
 			ServletContext servletContext = getServletContext();
 			final WebContext ctx = new WebContext(request, response, servletContext, request.getLocale());
-			ctx.setVariable("errorMsgLogin", "Incorrect username or password");
+			if (missingCredentials) {
+				ctx.setVariable("errorMsgLogin", "Missing credentials");
+			}
+			else{
+				ctx.setVariable("errorMsgLogin", "Incorrect username or password");
+			}
 			path = "/index.html";
 			templateEngine.process(path, ctx, response.getWriter());
 		} else {
@@ -95,17 +102,7 @@ public class Login extends HttpServlet{
 			path = getServletContext().getContextPath() + "/HomeRedirect";
 			response.sendRedirect(path);
 		}
-		
-		/*String path = getServletContext().getContextPath();
-		if (u == null) {
-			path = getServletContext().getContextPath() + "/index.html";
-			System.out.println("sono qui");
-		} else {
-			request.getSession().setAttribute("user", u);
-			path = getServletContext().getContextPath() + "/HomeRedirect";
-		}
-		response.sendRedirect(path);*/
-	}
+}
 	
 	public void destroy() {
 		try {

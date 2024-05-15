@@ -60,11 +60,11 @@ public class Register extends HttpServlet{
 		rpwd = StringEscapeUtils.escapeJava(request.getParameter("rpwd"));
 				
 		if (usrn == null || email == null || pwd == null || rpwd == null || usrn.isEmpty() || email.isEmpty() || pwd.isEmpty() || rpwd.isEmpty()) {
-			errorMessage = errorMessage + "Missing credential value\n";
+			errorMessage = errorMessage + "Missing value\n";
 			wrongInput = true;
 		}
 	
-		if (email != null && !checkEmailFormat(email)) {
+		if (!(email == null || email.isEmpty()) && !checkEmailFormat(email)) {
 			errorMessage = errorMessage + "Invalid email\n";
 			wrongInput = true;
 		}
