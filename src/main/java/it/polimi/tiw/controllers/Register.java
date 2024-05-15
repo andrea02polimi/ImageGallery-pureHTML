@@ -60,26 +60,28 @@ public class Register extends HttpServlet{
 		rpwd = StringEscapeUtils.escapeJava(request.getParameter("rpwd"));
 				
 		if (usrn == null || email == null || pwd == null || rpwd == null || usrn.isEmpty() || email.isEmpty() || pwd.isEmpty() || rpwd.isEmpty()) {
-			errorMessage = errorMessage + "Missing value\n";
+			errorMessage = errorMessage + "Missing value.\n";
 			wrongInput = true;
 		}
 	
 		if (!(email == null || email.isEmpty()) && !checkEmailFormat(email)) {
-			errorMessage = errorMessage + "Invalid email\n";
+			errorMessage = errorMessage + "Invalid email.\n";
 			wrongInput = true;
 		}
 		if(!rpwd.equals(pwd)) {
-			errorMessage = errorMessage + "Second password is different from first";
+			errorMessage = errorMessage + "Second password is different from first.\n";
 			wrongInput = true;
 		}
+		UserDAO userDAO = new UserDAO(connection);
+		try {
+			userDAO.registerUser(usrn, email, Security.hashPassword(pwd));
+		}catch(java.sql.SQLIntegrityConstraintViolationException e) {
+			errorMessage = errorMessage + "Unsername not available.";
+			wrongInput = true;
+		} catch (SQLException e) {
+			response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Registration failed.");
+		}
 		if(!wrongInput){
-			UserDAO userDAO = new UserDAO(connection);
-			try {
-				userDAO.registerUser(usrn, email, Security.hashPassword(pwd));
-			}catch(SQLException e) {
-				e.printStackTrace();
-				return;
-			}
 			String ctxpath = getServletContext().getContextPath();
 			User u = new User();
 			u.setEmail(email);
