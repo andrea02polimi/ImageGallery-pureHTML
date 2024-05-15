@@ -18,7 +18,7 @@ import org.thymeleaf.context.WebContext;
 import org.thymeleaf.templatemode.TemplateMode;
 import org.thymeleaf.templateresolver.ServletContextTemplateResolver;
 
-@WebServlet("/ErroreRedirect")
+@WebServlet("/ErrorRedirect")
 public class ErrorRedirect extends HttpServlet{
 
 	private static final long serialVersionUID = 1L;
@@ -44,10 +44,14 @@ public class ErrorRedirect extends HttpServlet{
     }
 	
 	protected void processError(HttpServletRequest request, HttpServletResponse response) throws IOException {
+		
 		String errorMessage = null;
 		
 		Throwable throwable = (Throwable) request.getAttribute("javax.servlet.error.exception");
-        Integer statusCode = (Integer) request.getAttribute("javax.servlet.error.status_code");
+        if (throwable == null) {
+        	throwable = new Throwable();
+        }
+		Integer statusCode = (Integer) request.getAttribute("javax.servlet.error.status_code");
         String servletName = (String) request.getAttribute("javax.servlet.error.servlet_name");
         if (servletName == null) {
             servletName = "Unknown";
@@ -55,16 +59,16 @@ public class ErrorRedirect extends HttpServlet{
         String requestUri = (String) request.getAttribute("javax.servlet.error.request_uri");
         if (requestUri == null) {
             requestUri = "Unknown";
-        }    
+        } 
         
         errorMessage = "Servlet " + servletName + 
                 " has thrown an exception " + throwable.getClass().getName() +
-                " : " + throwable.getMessage();
+                " : " + throwable.getMessage() + " Code:" + statusCode;
         		
 		String path = "/WEB-INF/error.html";
 		ServletContext servletContext = getServletContext();
 		final WebContext ctx = new WebContext(request, response, servletContext, request.getLocale());
-		ctx.setVariable("errorMessage", errorMessage);
+		ctx.setVariable("errormessage", errorMessage);
 		
 		templateEngine.process(path, ctx, response.getWriter());
 	}
