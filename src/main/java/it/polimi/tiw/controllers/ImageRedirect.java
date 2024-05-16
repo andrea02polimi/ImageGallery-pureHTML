@@ -56,7 +56,7 @@ public class ImageRedirect extends HttpServlet{
 			return;
 		}
 		
-		String errorMsg = (String) s.getAttribute("errorMsgImg");
+		String errorMsg = (String) s.getAttribute("errorMsg");
 		
 		User user = (User) s.getAttribute("user");
 		Boolean canDelete = false;

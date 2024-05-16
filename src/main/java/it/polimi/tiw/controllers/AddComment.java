@@ -78,17 +78,23 @@ public class AddComment extends HttpServlet{
     	
     	if (comment == null || comment.isEmpty()) {
     		s.setAttribute("errorMsg", "Comment cannot be empty");
+    	}else {
+    		try {
+    			commentDAO.createComment(user.getUsername(), comment, Integer.parseInt(imageId));
+    			comments = commentDAO.getCommentsByImage(Integer.parseInt(imageId));
+    		} catch (NumberFormatException | SQLException e) {
+    			// TODO Auto-generated catch block
+    			e.printStackTrace();
+    		}
     	}
     	
     	try {
-			commentDAO.createComment(user.getUsername(), comment, Integer.parseInt(imageId));
-			comments = commentDAO.getCommentsByImage(Integer.parseInt(imageId));
 			image = imageDAO.getImage(Integer.parseInt(imageId));
-			imagePath = image.getPath();
 		} catch (NumberFormatException | SQLException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
+		imagePath = image.getPath();
     	
     	//String path = "/WEB-INF/image.html";
 		//ServletContext servletContext = getServletContext();
