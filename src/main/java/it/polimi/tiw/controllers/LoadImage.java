@@ -7,6 +7,7 @@ import java.math.BigInteger;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.sql.Connection;
 import java.sql.SQLException;
 
@@ -67,6 +68,10 @@ public class LoadImage extends HttpServlet{
 			return;
 		}
 		
+		String errorMsgImg = "";
+		boolean badRequest = false;
+		boolean fileSaved = false;
+		
 		String username = null;
 		String title = null;
 		String description = null;
@@ -80,66 +85,83 @@ public class LoadImage extends HttpServlet{
 		Part filePart = request.getPart("imageFile");
 
 		// We first check the parameter needed is present
+		System.out.println("title: " + title);
+		System.out.println("description: " + description);
+		System.out.println("file: " + filePart);
+		System.out.println("badrequest is " + badRequest);
+		if(title == null || title.isEmpty()) {
+			errorMsgImg = errorMsgImg + "Title cannot be empty.\n";
+			System.out.println("titolo vuoto");
+			badRequest = true;
+		}
+		if(description == null || description.isEmpty()) {
+			errorMsgImg = errorMsgImg + "Description cannot be empty.\n";
+			System.out.println("desc vuota");
+			badRequest = true;
+		}
 		if (filePart == null || filePart.getSize() <= 0) {
-			response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Missing file in request!");
-			return;
+			errorMsgImg = errorMsgImg + "Missing Image File.\n";
+			System.out.println("no file");
+			badRequest = true;
 		}
+		else{
+			String contentType = filePart.getContentType();
+			System.out.println("Type " + contentType);
+			if (!contentType.startsWith("image")) {
+				errorMsgImg = errorMsgImg + "File format not permitted.\n";
+				badRequest = true;
+			}
+			else {
+				String fileName = Paths.get(filePart.getSubmittedFileName()).getFileName().toString();
+				System.out.println("Input Filename: " + fileName);
 
-		// We then check the parameter is valid (in this case right format)
-		String contentType = filePart.getContentType();
-		System.out.println("Type " + contentType);
+				imagePath = folderPath + fileName;
 
-		if (!contentType.startsWith("image")) {
-			response.sendError(HttpServletResponse.SC_BAD_REQUEST, "File format not permitted");
-			return;
-		}
+				File file = new File(imagePath);
+				
+				String newPath = null;
 
-		String fileName = Paths.get(filePart.getSubmittedFileName()).getFileName().toString();
-		System.out.println("Filename: " + fileName);
-
-		imagePath = folderPath + fileName;
-		System.out.println("Output path: " + imagePath);
-
-		File file = new File(imagePath);
-		
-		String newPath = null;
-
-		try (InputStream fileContent = filePart.getInputStream()) {
-			// TODO: WHAT HAPPENS IF A FILE WITH THE SAME NAME ALREADY EXISTS?
-			
-			Files.copy(fileContent, file.toPath());
-
-			byte[] data = Files.readAllBytes(Paths.get(imagePath));
-
-			byte[] hash = MessageDigest.getInstance("SHA-256").digest(data);
-
-			String checksum = new BigInteger(1, hash).toString(16);
-
-			String newname = (Security.hashPassword(checksum + title + username + description)).replace("/", "").replace("\\", "").replace("+", "").replace("=", "");
-			
-			newPath = folderPath + newname + "." + FilenameUtils.getExtension(fileName);
-
-			File destination = new File(newPath);
-
-			file.renameTo(destination);
-			//Files.copy(fileContent, file.toPath());
-			System.out.println("File saved correctly!");
-
-		} catch (Exception e) {
-			e.printStackTrace();
-			response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Error while saving file");
-		}
-		
-		ImageDAO imageDAO = new ImageDAO(connection);
-		
-		try {
-			imageDAO.uploadImage(username, title, description, newPath);
-		} catch(SQLException e) {
-			e.printStackTrace();
-			return;
+				InputStream fileContent = filePart.getInputStream();
+				byte[] hash = null;
+				try {
+					Files.copy(fileContent, file.toPath());
+					byte[] data = Files.readAllBytes(Paths.get(imagePath));
+					hash = MessageDigest.getInstance("SHA-256").digest(data);
+					String checksum = new BigInteger(1, hash).toString(16);
+					String newname = (Security.hashPassword(checksum + title + username + description)).replace("/", "").replace("\\", "").replace("+", "").replace("=", "");
+					newPath = folderPath + newname + "." + FilenameUtils.getExtension(fileName);
+					File destination = new File(newPath);
+					file.renameTo(destination);
+					
+					ImageDAO imageDAO = new ImageDAO(connection);
+					imageDAO.uploadImage(username, title, description, newPath);
+					System.out.println("File saved correctly!");
+					fileSaved = true;
+				}
+				catch (java.nio.file.FileAlreadyExistsException e) {
+					errorMsgImg = errorMsgImg + "File name not permitted.\n";
+					badRequest = true;
+				}
+				catch (NoSuchAlgorithmException e) {
+					response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Hash error");
+					System.out.println("Hash error");
+					e.printStackTrace();
+				}
+				catch (SQLException e) {
+					response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "DB error");
+					System.out.println("Error in upload Image (DAO)");
+					e.printStackTrace();
+				}				
+			}
 		}
 		
 		String ctxpath = getServletContext().getContextPath();
+		if (badRequest) {
+			session.setAttribute("errorMsgImg", errorMsgImg);
+		}
+		if (fileSaved) {
+			session.setAttribute("successMsgImg", "Image loaded correctly");
+		}
 		response.sendRedirect(ctxpath + "/HomeRedirect");
 	}
 	

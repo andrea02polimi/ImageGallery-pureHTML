@@ -24,10 +24,12 @@
 					<div class="col-3 border rounded">
 						<h4 class="mb-3 mt-3">Load new Image</h4>
 						<form action="LoadImage" method="POST" enctype="multipart/form-data">
-							<input class="mb-3" placeholder="Insert image title" name="imageTitle">
-							<input class="mb-3"placeholder="Insert image description" name="imageDescription">
+							<input type="text" class="form-control mb-3" placeholder="Insert image title" name="imageTitle">
+							<input type="text" class="form-control mb-3"placeholder="Insert image description" name="imageDescription">
 							<input class="form-control mb-3" type="file" id="formFile" name="imageFile">
 							<button type="submit" class="btn btn-primary mb-3">Load Image</button>
+							<p style="white-space: pre" class="text-danger mt-2" th:text="${errorMsgImg}"></p>
+		                	<p style="white-space: pre" class="text-success mt-2" th:text="${successMsgImg}"></p>	
 						</form>
 					</div>
 	                <div class="col-5">

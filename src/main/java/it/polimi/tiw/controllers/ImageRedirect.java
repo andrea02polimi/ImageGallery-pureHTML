@@ -56,8 +56,8 @@ public class ImageRedirect extends HttpServlet{
 			return;
 		}
 		
-		String errorMsg = (String) s.getAttribute("errorMsg");
-
+		String errorMsg = (String) s.getAttribute("errorMsgImg");
+		
 		User user = (User) s.getAttribute("user");
 		Boolean canDelete = false;
 		
@@ -115,7 +115,7 @@ public class ImageRedirect extends HttpServlet{
 		if (!(errorMsg == null || errorMsg.isEmpty())) {
 			ctx.setVariable("errorMsg", errorMsg);
 			s.removeAttribute("errorMsg");
-		}
+		}		
 		templateEngine.process(path, ctx, response.getWriter());
 	}
 	
