@@ -77,8 +77,10 @@ public class AddComment extends HttpServlet{
     			commentDAO.createComment(user.getUsername(), comment, Integer.parseInt(imageId));
     		} catch (NumberFormatException e) {
     			response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Image's id must be an integer value");
+    			return;
     		} catch (SQLException e) {
     			response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Unable to create comment");
+    			return;
     		}
     	}
     	
@@ -87,8 +89,10 @@ public class AddComment extends HttpServlet{
 			image = imageDAO.getImage(Integer.parseInt(imageId));
 		} catch (NumberFormatException e) {
 			response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Image's id must be an integer value");
+			return;
 		} catch (SQLException e) {
 			response.sendError(HttpServletResponse.SC_BAD_REQUEST, "DB error, unable to get image");
+			return;
 		}
 		imagePath = image.getPath();
 		
