@@ -3,7 +3,6 @@ package it.polimi.tiw.controllers;
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.SQLException;
-import java.util.List;
 
 import javax.servlet.ServletContext;
 import javax.servlet.ServletException;
@@ -14,11 +13,9 @@ import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
 import org.thymeleaf.TemplateEngine;
-import org.thymeleaf.context.WebContext;
 import org.thymeleaf.templatemode.TemplateMode;
 import org.thymeleaf.templateresolver.ServletContextTemplateResolver;
 
-import it.polimi.tiw.beans.Comment;
 import it.polimi.tiw.beans.Image;
 import it.polimi.tiw.beans.User;
 import it.polimi.tiw.dao.CommentDAO;
@@ -29,15 +26,14 @@ import it.polimi.tiw.utils.ConnectionHandler;
 public class AddComment extends HttpServlet{
 
 	private static final long serialVersionUID = 1L;
-	
 	private Connection connection;
-	
 	private TemplateEngine templateEngine;
     
     public AddComment() {
 		super();
 	}
     
+    @Override
     public void init() throws ServletException {
 		ServletContext servletContext = getServletContext();
 		ServletContextTemplateResolver templateResolver = new ServletContextTemplateResolver(servletContext);
@@ -48,6 +44,7 @@ public class AddComment extends HttpServlet{
 		connection = ConnectionHandler.getConnection(getServletContext());
 	}
     
+    @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
     	String loginpath = getServletContext().getContextPath() + "/index.html";
 		HttpSession s = request.getSession();
@@ -62,7 +59,6 @@ public class AddComment extends HttpServlet{
     	ImageDAO imageDAO = new ImageDAO(connection);
     	
     	String imagePath = null;
-    	List<Comment> comments = null;
     	Image image = null;
     	
     	String imageId = null;
@@ -73,38 +69,28 @@ public class AddComment extends HttpServlet{
     	comment = request.getParameter("comment");
     	albumId = request.getParameter("albumId");
     	
-    	int idImmagine = Integer.parseInt(imageId);
-    	int idAlbum = Integer.parseInt(albumId);
     	
     	if (comment == null || comment.isEmpty()) {
     		s.setAttribute("errorMsg", "Comment cannot be empty");
     	}else {
     		try {
     			commentDAO.createComment(user.getUsername(), comment, Integer.parseInt(imageId));
-    			comments = commentDAO.getCommentsByImage(Integer.parseInt(imageId));
-    		} catch (NumberFormatException | SQLException e) {
-    			// TODO Auto-generated catch block
-    			e.printStackTrace();
+    		} catch (NumberFormatException e) {
+    			response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Image's id must be an integer value");
+    		} catch (SQLException e) {
+    			response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Unable to create comment");
     		}
     	}
     	
+    	/*although is not possible create comment I need the image to load for image page*/
     	try {
 			image = imageDAO.getImage(Integer.parseInt(imageId));
-		} catch (NumberFormatException | SQLException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+		} catch (NumberFormatException e) {
+			response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Image's id must be an integer value");
+		} catch (SQLException e) {
+			response.sendError(HttpServletResponse.SC_BAD_REQUEST, "DB error, unable to get image");
 		}
 		imagePath = image.getPath();
-    	
-    	//String path = "/WEB-INF/image.html";
-		//ServletContext servletContext = getServletContext();
-		//final WebContext ctx = new WebContext(request, response, servletContext, request.getLocale());
-		//ctx.setVariable("comments", comments);
-		//ctx.setVariable("imagePath", imagePath);
-		//ctx.setVariable("imageId", idImmagine);
-		//ctx.setVariable("albumId", idAlbum);
-		
-		//templateEngine.process(path, ctx, response.getWriter());
 		
     	String ctxpath = getServletContext().getContextPath();
 		String path = ctxpath + "/ImageRedirect?idImage=" + imageId + "&" + "idAlbum=" + albumId + "&" + "imagePath=" + imagePath;
@@ -112,6 +98,13 @@ public class AddComment extends HttpServlet{
     	
     }
     
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        doPost(request, response);
+    }
+    
+    
+    @Override
     public void destroy() {
 		try {
 			ConnectionHandler.closeConnection(connection);
