@@ -1,10 +1,6 @@
 package it.polimi.tiw.controllers;
 
-import java.io.File;
-
 import java.io.IOException;
-import java.nio.file.Files;
-import java.sql.Connection;
 
 import javax.servlet.ServletContext;
 import javax.servlet.ServletException;
@@ -47,6 +43,9 @@ public class ErrorRedirect extends HttpServlet{
 		
 		String errorMessage = null;
 		
+		String message = null;
+		message = (String) request.getAttribute("javax.servlet.error.message");
+		
 		Throwable throwable = (Throwable) request.getAttribute("javax.servlet.error.exception");
         if (throwable == null) {
         	throwable = new Throwable();
@@ -63,7 +62,7 @@ public class ErrorRedirect extends HttpServlet{
         
         errorMessage = "Servlet " + servletName + 
                 " has thrown an exception " + throwable.getClass().getName() +
-                " : " + throwable.getMessage() + " Code:" + statusCode;
+                " : " + throwable.getMessage() + " Code: " + statusCode + " " + message;
         		
 		String path = "/WEB-INF/error.html";
 		ServletContext servletContext = getServletContext();
