@@ -84,7 +84,6 @@ public class AlbumRedirect extends HttpServlet{
 		
 		String album_id = request.getParameter("idAlbum");
 		
-		
 		try {
 			albums = albumDAO.getAlbumsByUser(user.getUsername(), false);
 			for(int i = 0; i<albums.size();i++) {
@@ -156,6 +155,9 @@ public class AlbumRedirect extends HttpServlet{
 		try {
 			Album album = albumDAO.getAlbumByID(Integer.parseInt(album_id));
 			title = album.getTitle();
+			if(title == null || title.isEmpty()) {
+				response.sendError(404, "Album not found");
+			}
 		} catch (NumberFormatException | SQLException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
