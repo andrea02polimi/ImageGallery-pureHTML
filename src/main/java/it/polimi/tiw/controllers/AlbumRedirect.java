@@ -156,7 +156,7 @@ public class AlbumRedirect extends HttpServlet{
 			Album album = albumDAO.getAlbumByID(Integer.parseInt(album_id));
 			title = album.getTitle();
 			if(title == null || title.isEmpty()) {
-				response.sendError(404, "Album not found");
+				response.sendError(HttpServletResponse.SC_NOT_FOUND, "Album not found");
 			}
 		} catch (NumberFormatException | SQLException e) {
 			// TODO Auto-generated catch block
