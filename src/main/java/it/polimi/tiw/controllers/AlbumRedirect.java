@@ -140,7 +140,7 @@ public class AlbumRedirect extends HttpServlet{
 			// TODO Auto-generated catch block
 			e1.printStackTrace();
 		}
-		int n = (sortedImagesList.size()%5) + 1;
+		int n = (sortedImagesList.size()/5) + 1;
 		while(sortedImagesList.size()<=5*n) {
 			sortedImagesList.add(null);
 		}
