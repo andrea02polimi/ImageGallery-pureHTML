@@ -13,11 +13,6 @@
 			  padding: 5px; /* Some padding */
 			  width: 150px; /* Set a small width */
 			}
-			
-			/* Add a hover effect (blue shadow) */
-			img:hover {
-			  box-shadow: 0 0 2px 1px rgba(0, 140, 186, 0.5);
-			}
 		</style>
 	</head>
 		<body>
@@ -41,16 +36,14 @@
 					<h2 class="text-center mt-3">Album Name: <span th:text="${album_name}">album_name</span> </h2>
 				</div>
 				<div class="row">
-					<table>
+					<table style="table-layout: fixed; width: 100%;">
 						<tr>
-							<td></td>
-							<td></td>
-							<td>
+							<td style="width: 10%">
 								<a th:if="${start_position > 5}" th:href="@{./AlbumRedirect(idAlbum=${#httpServletRequest.getParameter('idAlbum')}, start_position=${start_position - 5})}">
 								<button type="button" class="btn btn-primary">Prec</button>
 								 </a>
 							</td>
-							<td th:each="image: ${album_images}">
+							<td  style="width: 16%" th:each="image: ${album_images}">
 								<div th:if="${image!=null}">
 									<a th:href="@{./ImageRedirect(idImage=${image.idImage}, idAlbum=${#httpServletRequest.getParameter('idAlbum')}, imagePath=${image.getPath()})}">
 										<img class="img-thumbnail" th:src="@{./GetImage(imagePath=${image.getPath()})}">
@@ -60,7 +53,7 @@
 									 <div class="img-thumbnail empty-thumbnail"></div>
 								 </div>
 							</td>
-							<td>
+							<td style="width: 10%">
 								<a th:if="${hasnext==1}" th:href="@{./AlbumRedirect(idAlbum=${#httpServletRequest.getParameter('idAlbum')}, start_position=${start_position + 5})}">
 									<button type="button" class="btn btn-primary">Succ</button>
 								</a>
