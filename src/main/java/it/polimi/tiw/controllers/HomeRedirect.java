@@ -54,9 +54,7 @@ public class HomeRedirect extends HttpServlet{
 			return;
 		} 
 		User u = (User) s.getAttribute("user");
-		String errorMsg = (String) s.getAttribute("errorMsg");
-		String errorMsgImg = (String) s.getAttribute("errorMsgImg");
-		String successMsgImg = (String) s.getAttribute("successMsgImg");
+		String errorMessageCode = request.getParameter("emc");
 		
 		AlbumDAO albumDAO = new AlbumDAO(connection);
 		List<Album> my_albums = null;
@@ -83,19 +81,20 @@ public class HomeRedirect extends HttpServlet{
 		ctx.setVariable("my_albums", my_albums);
 		ctx.setVariable("other_albums", other_albums);
 		ctx.setVariable("boss", u.getUsername());
-		if (!(errorMsg == null || errorMsg.isEmpty())) {
-			ctx.setVariable("errorMsg", errorMsg);
-			s.removeAttribute("errorMsg");
+		if (errorMessageCode != null) {
+			// Error massage for empty album
+			if (errorMessageCode.indexOf("1") != -1) ctx.setVariable("errorMsg", "Album name cannot be empty");
+			else{
+				String em = ""; // Error Message for load image part
+				if (errorMessageCode.indexOf("2") != -1) em = em + "Missing title.";
+				if (errorMessageCode.indexOf("3") != -1) em = em + "Missing image file.";
+				if (errorMessageCode.indexOf("4") != -1) em = em + "Title not available";
+				if (errorMessageCode.indexOf("5") != -1) em = em + "Wrong file format";
+				if (errorMessageCode.indexOf("6") != -1) em = em + "File name not permitted";
+				ctx.setVariable("errorMsgImg", em);
+			}
 		}
-		System.out.println(errorMsgImg);
-		if (!(errorMsgImg == null || errorMsgImg.isEmpty())) {
-			ctx.setVariable("errorMsgImg", errorMsgImg);
-			s.removeAttribute("errorMsgImg");
-		}
-		if (!(successMsgImg == null || successMsgImg.isEmpty())) {
-			ctx.setVariable("successMsgImg", successMsgImg);
-			s.removeAttribute("successMsgImg");
-		}
+
 		templateEngine.process(path, ctx, response.getWriter());
 	}
 

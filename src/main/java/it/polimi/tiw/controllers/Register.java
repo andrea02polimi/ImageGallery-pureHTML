@@ -74,7 +74,7 @@ public class Register extends HttpServlet{
 		}
 		UserDAO userDAO = new UserDAO(connection);
 		try {
-			userDAO.registerUser(usrn, email, Security.hashPassword(pwd));
+			if(!wrongInput) userDAO.registerUser(usrn, email, Security.hashPassword(pwd));
 		}catch(java.sql.SQLIntegrityConstraintViolationException e) {
 			errorMessage = errorMessage + "Unsername not available.";
 			wrongInput = true;

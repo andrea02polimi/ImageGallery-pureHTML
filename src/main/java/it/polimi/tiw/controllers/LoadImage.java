@@ -70,7 +70,6 @@ public class LoadImage extends HttpServlet{
 		
 		String errorMsgImg = "";
 		boolean badRequest = false;
-		boolean fileSaved = false;
 		
 		String username = null;
 		String title = null;
@@ -88,7 +87,6 @@ public class LoadImage extends HttpServlet{
 		System.out.println("title: " + title);
 		System.out.println("description: " + description);
 		System.out.println("file: " + filePart);
-		System.out.println("badrequest is " + badRequest);
 		if(title == null || title.isEmpty()) {
 			errorMsgImg = errorMsgImg + "Title cannot be empty.\n";
 			System.out.println("titolo vuoto");
@@ -136,7 +134,6 @@ public class LoadImage extends HttpServlet{
 					ImageDAO imageDAO = new ImageDAO(connection);
 					imageDAO.uploadImage(username, title, description, newPath);
 					System.out.println("File saved correctly!");
-					fileSaved = true;
 				}
 				catch (java.nio.file.FileAlreadyExistsException e) {
 					errorMsgImg = errorMsgImg + "File name not permitted.\n";
@@ -158,9 +155,6 @@ public class LoadImage extends HttpServlet{
 		String ctxpath = getServletContext().getContextPath();
 		if (badRequest) {
 			session.setAttribute("errorMsgImg", errorMsgImg);
-		}
-		if (fileSaved) {
-			session.setAttribute("successMsgImg", "Image loaded correctly");
 		}
 		response.sendRedirect(ctxpath + "/HomeRedirect");
 	}

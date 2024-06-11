@@ -14,6 +14,7 @@ import javax.servlet.http.HttpSession;
 
 import org.apache.commons.lang.StringEscapeUtils;
 import org.thymeleaf.TemplateEngine;
+import org.thymeleaf.context.WebContext;
 import org.thymeleaf.templatemode.TemplateMode;
 import org.thymeleaf.templateresolver.ServletContextTemplateResolver;
 
@@ -53,6 +54,7 @@ public class CreateAlbum extends HttpServlet{
 		}
 		String errorMessage = "";
 		boolean invalidInput = false;
+		String errorMessageCode = "";
 	
 		String username = null;
 		String albumTitle = null;
@@ -91,12 +93,30 @@ public class CreateAlbum extends HttpServlet{
 			response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Error Creating Album");
 		}
 		
-		String ctxpath = getServletContext().getContextPath();
+		/*
+		ServletContext servletContext = getServletContext();
+		final WebContext ctx = new WebContext(request, response, servletContext, request.getLocale());
+		if (missingCredentials) {
+			ctx.setVariable("errorMsgLogin", "Missing credentials");
+		}
+		else{
+			ctx.setVariable("errorMsgLogin", "Incorrect username or password");
+		}
+		path = "/index.html";
+		templateEngine.process(path, ctx, response.getWriter());
+		*/
+		
+		ServletContext servletContext = getServletContext();	
+		String ctxpath = servletContext.getContextPath();
 		String path = ctxpath + "/HomeRedirect";
 		if (invalidInput) {
-			session.setAttribute("errorMsg", errorMessage);
+			path = path + "?emc=1";
+			//final WebContext ctx = new WebContext(request, response, servletContext, request.getLocale());
+			//ctx.setVariable("errorMsg", errorMessage);
+			//templateEngine.process("/WEB-INF/home.html", ctx, response.getWriter());
+		} else {
+			response.sendRedirect(path);
 		}
-		response.sendRedirect(path);
 	}
 	
 	
