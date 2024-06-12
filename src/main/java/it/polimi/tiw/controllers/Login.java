@@ -74,7 +74,9 @@ public class Login extends HttpServlet{
 		UserDAO usr = new UserDAO(connection);
 		User u = null;
 		try {
-			u = usr.checkCredentials(usrn, Security.hashPassword(pwd));
+			if (!missingCredentials) {
+				u = usr.checkCredentials(usrn, Security.hashPassword(pwd));
+			}
 		} catch (SQLException e) {
 			// throw new ServletException(e); for debugging
 			response.sendError(HttpServletResponse.SC_BAD_GATEWAY, "Failure in database credential checking");
