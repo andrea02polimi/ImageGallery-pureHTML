@@ -70,9 +70,7 @@ public class AddComment extends HttpServlet{
     	albumId = request.getParameter("albumId");
     	
     	
-    	if (comment == null || comment.isEmpty()) {
-    		s.setAttribute("errorMsg", "Comment cannot be empty");
-    	}else {
+    	if (!(comment == null || comment.isEmpty())) {
     		try {
     			commentDAO.createComment(user.getUsername(), comment, Integer.parseInt(imageId));
     		} catch (NumberFormatException e) {
@@ -98,6 +96,7 @@ public class AddComment extends HttpServlet{
 		
     	String ctxpath = getServletContext().getContextPath();
 		String path = ctxpath + "/ImageRedirect?idImage=" + imageId + "&" + "idAlbum=" + albumId + "&" + "imagePath=" + imagePath;
+		if (comment == null || comment.isEmpty()) path = path + "&em=8";
 		response.sendRedirect(path);
     	
     }

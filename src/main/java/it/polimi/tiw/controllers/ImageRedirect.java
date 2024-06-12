@@ -56,7 +56,7 @@ public class ImageRedirect extends HttpServlet{
 			return;
 		}
 		
-		String errorMsg = (String) s.getAttribute("errorMsg");
+		String errorMsg = request.getParameter("em");
 		
 		User user = (User) s.getAttribute("user");
 		Boolean canDelete = false;
@@ -112,9 +112,9 @@ public class ImageRedirect extends HttpServlet{
 		ctx.setVariable("imageId", idImage);
 		ctx.setVariable("albumId", albumId);
 		ctx.setVariable("canDelete", canDelete);
-		if (!(errorMsg == null || errorMsg.isEmpty())) {
-			ctx.setVariable("errorMsg", errorMsg);
-			s.removeAttribute("errorMsg");
+		System.out.println(errorMsg);
+		if (errorMsg != null && errorMsg.equals("8")) {
+			ctx.setVariable("errorMsg", "Comment cannot be empty.");
 		}		
 		templateEngine.process(path, ctx, response.getWriter());
 	}
