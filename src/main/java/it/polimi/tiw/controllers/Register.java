@@ -68,7 +68,7 @@ public class Register extends HttpServlet{
 			errorMessage = errorMessage + "Invalid email.\n";
 			wrongInput = true;
 		}
-		if(!rpwd.equals(pwd)) {
+		if(rpwd != null && !rpwd.equals(pwd)) {
 			errorMessage = errorMessage + "Second password is different from first.\n";
 			wrongInput = true;
 		}
