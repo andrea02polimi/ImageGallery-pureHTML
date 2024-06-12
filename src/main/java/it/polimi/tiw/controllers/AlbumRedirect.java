@@ -117,7 +117,18 @@ public class AlbumRedirect extends HttpServlet{
 		String req_start_position = request.getParameter("start_position");
 		if(req_start_position != null && !req_start_position.equals("")) {//start position deve essere (5*n)+1, forse conviene fare partire la posizione da 0 così controlliamo che sia un multiplo di 5
 			start_position = Integer.parseInt(req_start_position);
-		}	
+			try {
+				if (start_position % 5 != 1 || start_position > Integer.parseInt(cellDAO.getAlbumSize(Integer.parseInt(album_id)))){
+					response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Bad request");
+					return;
+				}
+			} catch (NumberFormatException | SQLException | IOException e) {
+				response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+				e.printStackTrace();
+				return;
+			}
+			
+		}
 		if(start_position+5<=imagesId.size()) {
 			hasnext=1;
 		}

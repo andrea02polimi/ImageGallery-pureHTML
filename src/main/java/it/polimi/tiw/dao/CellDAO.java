@@ -219,4 +219,37 @@ public class CellDAO {
 		}	
 		return sol;
 	}
+	
+	public String getAlbumSize(int idAlbum) throws SQLException {
+		String query = "SELECT count(*) AS num FROM Cell WHERE idAlbum = ?";
+		String sol = null;
+		ResultSet result = null;
+        PreparedStatement pstatement = null;
+        try {
+            pstatement = connection.prepareStatement(query);
+            pstatement.setInt(1, idAlbum);
+            result = pstatement.executeQuery();
+            if (result.next()) {
+                sol = result.getString("num"); 
+            }
+        } catch (SQLException e) {
+            throw new SQLException(e);
+        } finally {
+            try {
+                if (result != null) {
+                    result.close();
+                }
+            } catch (Exception e1) {
+                throw new SQLException(e1);
+            }
+            try {
+                if (pstatement != null) {
+                    pstatement.close();
+                }
+            } catch (Exception e2) {
+                throw new SQLException(e2);
+            }
+        }
+		return sol;
+	}
 }
