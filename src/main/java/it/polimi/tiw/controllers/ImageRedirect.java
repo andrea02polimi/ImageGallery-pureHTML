@@ -68,7 +68,13 @@ public class ImageRedirect extends HttpServlet{
 		
 		String album_id = request.getParameter("idAlbum");
 		String image_id = request.getParameter("idImage");
-		String imagePath = request.getParameter("imagePath");
+		String imagePath = "";
+		try {
+			imagePath = imageDAO.getImagePath(image_id);
+		} catch (SQLException e1) {
+			// TODO Auto-generated catch block
+			e1.printStackTrace();
+		}
 		
 		int idImage = Integer.parseInt(image_id);
 		

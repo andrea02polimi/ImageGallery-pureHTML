@@ -58,7 +58,6 @@ public class AddComment extends HttpServlet{
     	CommentDAO commentDAO = new CommentDAO(connection);
     	ImageDAO imageDAO = new ImageDAO(connection);
     	
-    	String imagePath = null;
     	Image image = null;
     	
     	String imageId = null;
@@ -92,10 +91,9 @@ public class AddComment extends HttpServlet{
 			response.sendError(HttpServletResponse.SC_BAD_REQUEST, "DB error, unable to get image");
 			return;
 		}
-		imagePath = image.getPath();
 		
     	String ctxpath = getServletContext().getContextPath();
-		String path = ctxpath + "/ImageRedirect?idImage=" + imageId + "&" + "idAlbum=" + albumId + "&" + "imagePath=" + imagePath;
+		String path = ctxpath + "/ImageRedirect?idImage=" + imageId + "&" + "idAlbum=" + albumId;
 		if (comment == null || comment.isEmpty()) path = path + "&em=8";
 		response.sendRedirect(path);
     	

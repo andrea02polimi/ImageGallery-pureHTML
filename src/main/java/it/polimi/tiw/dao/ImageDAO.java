@@ -139,6 +139,39 @@ public class ImageDAO {
 		return sol;
 	}
 	
+	public String getImagePath(String idImage) throws SQLException {
+		String query = "SELECT path FROM Image WHERE idImage = ?";
+		String sol = null;
+		ResultSet result = null;
+        PreparedStatement pstatement = null;
+        try {
+            pstatement = connection.prepareStatement(query);
+            pstatement.setString(1, idImage);
+            result = pstatement.executeQuery();
+            if (result.next()) {
+                sol = result.getString("path"); 
+            }
+        } catch (SQLException e) {
+            throw new SQLException(e);
+        } finally {
+            try {
+                if (result != null) {
+                    result.close();
+                }
+            } catch (Exception e1) {
+                throw new SQLException(e1);
+            }
+            try {
+                if (pstatement != null) {
+                    pstatement.close();
+                }
+            } catch (Exception e2) {
+                throw new SQLException(e2);
+            }
+        }
+		return sol;
+	}
+	
 	public Boolean titleUsed(String Username, String ImageTitle) throws SQLException {
 		String query = "SELECT idImage FROM Image WHERE user = ? AND title = ?";
 		Boolean ImageExists = false;
