@@ -65,16 +65,21 @@ public class DeleteImage extends HttpServlet{
     	albumId = request.getParameter("albumId");
     	
     	try {
- 
-    		List<Integer> albums = cellDAO.getIdAlbumsByImage(Integer.parseInt(imageId));
     		
-    		for(int album : albums) {
-    			int imgPos = cellDAO.getPosition(Integer.parseInt(imageId), album);
-        		cellDAO.alignPositions(imgPos, album);
-    		}
+    		String imageOwner = imageDAO.getUserOfImage(Integer.parseInt(imageId));
     		
-    		//devo ritornare all'album, per farlo mi serve l'id dell'album a cui apparteneva prima l'immagine
-			imageDAO.deleteImage(Integer.parseInt(imageId));
+    		if(imageOwner != null && imageOwner.equals(user.getUsername())) {
+    			
+    			List<Integer> albums = cellDAO.getIdAlbumsByImage(Integer.parseInt(imageId));
+        		
+        		for(int album : albums) {
+        			int imgPos = cellDAO.getPosition(Integer.parseInt(imageId), album);
+            		cellDAO.alignPositions(imgPos, album);
+        		}
+        		
+        		//devo ritornare all'album, per farlo mi serve l'id dell'album a cui apparteneva prima l'immagine
+    			imageDAO.deleteImage(Integer.parseInt(imageId));
+    		}  		
 		
     	} catch (NumberFormatException | SQLException e) {
 			// TODO Auto-generated catch block
