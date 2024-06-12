@@ -40,34 +40,15 @@ public class ErrorRedirect extends HttpServlet{
     }
 	
 	protected void processError(HttpServletRequest request, HttpServletResponse response) throws IOException {
+
 		
-		String errorMessage = null;
-		
-		String message = null;
-		message = (String) request.getAttribute("javax.servlet.error.message");
-		
-		Throwable throwable = (Throwable) request.getAttribute("javax.servlet.error.exception");
-        if (throwable == null) {
-        	throwable = new Throwable();
-        }
+		String message = (String) request.getAttribute("javax.servlet.error.message");
 		Integer statusCode = (Integer) request.getAttribute("javax.servlet.error.status_code");
-        String servletName = (String) request.getAttribute("javax.servlet.error.servlet_name");
-        if (servletName == null) {
-            servletName = "Unknown";
-        }
-        String requestUri = (String) request.getAttribute("javax.servlet.error.request_uri");
-        if (requestUri == null) {
-            requestUri = "Unknown";
-        } 
-        
-        errorMessage = "Servlet " + servletName + 
-                " has thrown an exception " + throwable.getClass().getName() +
-                " : " + throwable.getMessage() + " Code: " + statusCode + " " + message;
-        		
 		String path = "/WEB-INF/error.html";
 		ServletContext servletContext = getServletContext();
 		final WebContext ctx = new WebContext(request, response, servletContext, request.getLocale());
-		ctx.setVariable("errormessage", errorMessage);
+		ctx.setVariable("errorCode", statusCode);
+		ctx.setVariable("errormessage", message);
 		
 		templateEngine.process(path, ctx, response.getWriter());
 	}
