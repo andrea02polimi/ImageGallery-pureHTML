@@ -139,6 +139,40 @@ public class ImageDAO {
 		return sol;
 	}
 	
+	public Boolean titleUsed(String Username, String ImageTitle) throws SQLException {
+		String query = "SELECT idImage FROM Image WHERE user = ? AND title = ?";
+		Boolean ImageExists = false;
+		ResultSet result = null;
+        PreparedStatement pstatement = null;
+        try {
+            pstatement = connection.prepareStatement(query);
+            pstatement.setString(1, Username);
+            pstatement.setString(2, ImageTitle);
+            result = pstatement.executeQuery();
+            if (result.next()) {
+                ImageExists = true;
+            }
+        } catch (SQLException e) {
+            throw new SQLException(e);
+        } finally {
+            try {
+                if (result != null) {
+                    result.close();
+                }
+            } catch (Exception e1) {
+                throw new SQLException(e1);
+            }
+            try {
+                if (pstatement != null) {
+                    pstatement.close();
+                }
+            } catch (Exception e2) {
+                throw new SQLException(e2);
+            }
+        }
+		return ImageExists;
+	}
+	
 	public List<Image> getSortedImagesList(int idAlbum) throws SQLException{
 		String query = "SELECT I.idImage, user, title, date, description, path FROM Image I JOIN Cell C ON I.idImage = C.idImage WHERE idAlbum = ? ORDER BY date DESC";
 		List<Image> sol = new ArrayList<>();

@@ -68,7 +68,7 @@ public class LoadImage extends HttpServlet{
 			return;
 		}
 		
-		String errorMsgImg = "";
+		String errorMsgCode = "";
 		boolean badRequest = false;
 		
 		String username = null;
@@ -88,17 +88,29 @@ public class LoadImage extends HttpServlet{
 		System.out.println("description: " + description);
 		System.out.println("file: " + filePart);
 		if(title == null || title.isEmpty()) {
-			errorMsgImg = errorMsgImg + "Title cannot be empty.\n";
+			errorMsgCode = errorMsgCode + "2";
 			System.out.println("titolo vuoto");
 			badRequest = true;
 		}
+		else {
+			ImageDAO imageDAO = new ImageDAO(connection);
+			try {
+				if (imageDAO.titleUsed(username, title)) {
+					errorMsgCode = errorMsgCode + "4";
+					badRequest = true;
+				}
+			} catch (SQLException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+		}
 		if(description == null || description.isEmpty()) {
-			errorMsgImg = errorMsgImg + "Description cannot be empty.\n";
+			errorMsgCode = errorMsgCode + "7";
 			System.out.println("desc vuota");
 			badRequest = true;
 		}
 		if (filePart == null || filePart.getSize() <= 0) {
-			errorMsgImg = errorMsgImg + "Missing Image File.\n";
+			errorMsgCode = errorMsgCode + "3";
 			System.out.println("no file");
 			badRequest = true;
 		}
@@ -106,7 +118,7 @@ public class LoadImage extends HttpServlet{
 			String contentType = filePart.getContentType();
 			System.out.println("Type " + contentType);
 			if (!contentType.startsWith("image")) {
-				errorMsgImg = errorMsgImg + "File format not permitted.\n";
+				errorMsgCode = errorMsgCode + "5";
 				badRequest = true;
 			}
 			else {
@@ -136,7 +148,7 @@ public class LoadImage extends HttpServlet{
 					System.out.println("File saved correctly!");
 				}
 				catch (java.nio.file.FileAlreadyExistsException e) {
-					errorMsgImg = errorMsgImg + "File name not permitted.\n";
+					errorMsgCode = errorMsgCode + "6";
 					badRequest = true;
 				}
 				catch (NoSuchAlgorithmException e) {
@@ -154,9 +166,10 @@ public class LoadImage extends HttpServlet{
 		
 		String ctxpath = getServletContext().getContextPath();
 		if (badRequest) {
-			session.setAttribute("errorMsgImg", errorMsgImg);
+			response.sendRedirect(ctxpath + "/HomeRedirect?emc=" + errorMsgCode);
+		}else {
+			response.sendRedirect(ctxpath + "/HomeRedirect");
 		}
-		response.sendRedirect(ctxpath + "/HomeRedirect");
 	}
 	
 	public void destroy() {

@@ -114,9 +114,9 @@ public class CreateAlbum extends HttpServlet{
 			//final WebContext ctx = new WebContext(request, response, servletContext, request.getLocale());
 			//ctx.setVariable("errorMsg", errorMessage);
 			//templateEngine.process("/WEB-INF/home.html", ctx, response.getWriter());
-		} else {
-			response.sendRedirect(path);
 		}
+		response.sendRedirect(path);
+		
 	}
 	
 	
