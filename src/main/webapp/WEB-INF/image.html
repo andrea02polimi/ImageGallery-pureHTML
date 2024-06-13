@@ -28,11 +28,6 @@
 			<div class="row p-2 mt-3">
 				<div class="col-10"><h2 th:text="${imageTitle}">Titolo immagine</h2></div>
 				<div class="col-2">
-				<!-- <form action="DeleteImage" method="POST">
-					<input type="hidden" name="imageId" th:value="${#httpServletRequest.getParameter('idImage')}">
-					<input type="hidden" name="albumId" th:value="${albumId}">
-					<button type="submit" class="btn btn-danger">Delete Image</button>
-				</form>-->
 				<form action="DeleteImage" method="POST">
     				<input type="hidden" name="imageId" th:value="${#httpServletRequest.getParameter('idImage')}">
     				<input type="hidden" name="albumId" th:value="${albumId}">
@@ -41,6 +36,9 @@
 				</div>
 			</div>
 			<img class="img-fluid" th:src="@{./GetImage(imagePath=${imagePath})}">
+			<p class="mt-2">
+				<strong>Description:</strong> <span th:text="${imageDescription}">Descrizione immagine</span>
+			</p>
 			<div class="row p-2">
 				<div class="col-9">
 					<div class="row">
@@ -54,25 +52,6 @@
 						<div class="col-9" th:text="${comment.text}">comment</div>
 					</div>
 					</div>
-					<!-- Fino a qui -->
-					<!--<hr>
-					<div class="row">
-						<div class="col-1 text-muted">13:46</div>
-						<div class="col-2"><strong>Username</strong></div>	
-						<div class="col-9">comment</div>
-					</div>
-					<hr>
-					<div class="row">
-						<div class="col-1 text-muted">13:47</div>
-						<div class="col-2"><strong>Username</strong></div>	
-						<div class="col-9">comment</div>
-					</div>
-					<hr>
-					<div class="row">
-						<div class="col-1 text-muted">13:48</div>
-						<div class="col-2"><strong>Username</strong></div>	
-						<div class="col-9">comment</div>
-					</div>-->
 				</div>
 				<div class="col-3 p-2">
 				<form action="AddComment" method="POST">
@@ -85,8 +64,6 @@
 				</form>
 				</div>
 			</div>
-			
-			
 		</div>
 	</body>
 </html>

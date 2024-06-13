@@ -82,6 +82,7 @@ public class ImageRedirect extends HttpServlet{
 		
 		String albumTitle = null;
 		String imageTitle = null;
+		String imageDescription = null;
 		
 		int albumId = 0;
 		
@@ -90,6 +91,7 @@ public class ImageRedirect extends HttpServlet{
 			Image image = imageDAO.getImage(Integer.parseInt(image_id));
 			albumTitle = album.getTitle();
 			imageTitle = image.getTitle();
+			imageDescription = image.getDescription();
 			albumId = album.getIdAlbum();
 			comments = commentDAO.getCommentsByImage(Integer.parseInt(image_id));
 			
@@ -113,6 +115,7 @@ public class ImageRedirect extends HttpServlet{
 		final WebContext ctx = new WebContext(request, response, servletContext, request.getLocale());
 		ctx.setVariable("nomeAlbum", albumTitle);
 		ctx.setVariable("imageTitle", imageTitle);
+		ctx.setVariable("imageDescription", imageDescription);
 		ctx.setVariable("imagePath", imagePath);
 		ctx.setVariable("comments", comments);
 		ctx.setVariable("imageId", idImage);
