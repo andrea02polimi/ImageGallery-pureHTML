@@ -70,8 +70,8 @@ public class ImageRedirect extends HttpServlet{
 		String image_id = request.getParameter("idImage");
 		String imagePath = "";
 		try {
-			imagePath = imageDAO.getImagePath(image_id);
-		} catch (SQLException e1) {
+			imagePath = imageDAO.getImage(Integer.parseInt(image_id)).getPath();
+		} catch (SQLException | NumberFormatException e1) {
 			// TODO Auto-generated catch block
 			e1.printStackTrace();
 		}
