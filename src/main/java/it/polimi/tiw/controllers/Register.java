@@ -45,6 +45,8 @@ public class Register extends HttpServlet{
 	}
 	
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		request.setCharacterEncoding("UTF-8");
+		response.setContentType("text/html;charset=UTF-8");
 		
 		String errorMessage = "";
 		boolean wrongInput = false;
@@ -54,10 +56,10 @@ public class Register extends HttpServlet{
 		String pwd = null;
 		String rpwd = null;
 			
-		usrn = StringEscapeUtils.escapeJava(request.getParameter("username"));
-		email = StringEscapeUtils.escapeJava(request.getParameter("email"));
-		pwd = StringEscapeUtils.escapeJava(request.getParameter("pwd"));
-		rpwd = StringEscapeUtils.escapeJava(request.getParameter("rpwd"));
+		usrn = StringEscapeUtils.escapeJava(request.getParameter("username").trim());
+		email = StringEscapeUtils.escapeJava(request.getParameter("email").trim());
+		pwd = StringEscapeUtils.escapeJava(request.getParameter("pwd").trim());
+		rpwd = StringEscapeUtils.escapeJava(request.getParameter("rpwd").trim());
 				
 		if (usrn == null || email == null || pwd == null || rpwd == null || usrn.isEmpty() || email.isEmpty() || pwd.isEmpty() || rpwd.isEmpty()) {
 			errorMessage = errorMessage + "Missing value.\n";

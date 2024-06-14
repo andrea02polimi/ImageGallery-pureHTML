@@ -40,7 +40,8 @@ public class ErrorRedirect extends HttpServlet{
     }
 	
 	protected void processError(HttpServletRequest request, HttpServletResponse response) throws IOException {
-
+		request.setCharacterEncoding("UTF-8");
+		response.setContentType("text/html;charset=UTF-8");
 		
 		String message = (String) request.getAttribute("javax.servlet.error.message");
 		Integer statusCode = (Integer) request.getAttribute("javax.servlet.error.status_code");

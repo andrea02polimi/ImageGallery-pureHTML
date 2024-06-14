@@ -63,6 +63,9 @@ public class LoadImage extends HttpServlet{
 			response.sendRedirect(loginpath);
 			return;
 		}
+
+		request.setCharacterEncoding("UTF-8");
+		response.setContentType("text/html;charset=UTF-8");
 		
 		String errorMsgCode = "";
 		boolean badRequest = false;
@@ -74,8 +77,8 @@ public class LoadImage extends HttpServlet{
 		
 		User user = (User) session.getAttribute("user");
 		username = user.getUsername();
-		title = StringEscapeUtils.escapeJava(request.getParameter("imageTitle"));
-		description = StringEscapeUtils.escapeJava(request.getParameter("imageDescription"));
+		title = StringEscapeUtils.escapeJava(request.getParameter("imageTitle").trim());
+		description = StringEscapeUtils.escapeJava(request.getParameter("imageDescription").trim());
 
 		Part filePart = request.getPart("imageFile");
 

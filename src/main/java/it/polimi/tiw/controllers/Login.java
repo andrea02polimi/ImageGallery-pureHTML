@@ -52,8 +52,8 @@ public class Login extends HttpServlet{
 		String pwd = null;
 		
 		try {
-			usrn = StringEscapeUtils.escapeJava(request.getParameter("username"));
-			pwd = StringEscapeUtils.escapeJava(request.getParameter("pwd"));
+			usrn = StringEscapeUtils.escapeJava(request.getParameter("username").trim());
+			pwd = StringEscapeUtils.escapeJava(request.getParameter("pwd").trim());
 			
 			if (usrn == null || pwd == null || usrn.isEmpty() || pwd.isEmpty()) {
 				missingCredentials = true;

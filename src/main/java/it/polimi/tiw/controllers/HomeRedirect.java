@@ -52,7 +52,11 @@ public class HomeRedirect extends HttpServlet{
 		if (s.isNew() || s.getAttribute("user") == null) {
 			response.sendRedirect(loginpath);
 			return;
-		} 
+		}
+
+		request.setCharacterEncoding("UTF-8");
+		response.setContentType("text/html;charset=UTF-8");
+
 		User u = (User) s.getAttribute("user");
 		String errorMessageCode = request.getParameter("emc");
 		

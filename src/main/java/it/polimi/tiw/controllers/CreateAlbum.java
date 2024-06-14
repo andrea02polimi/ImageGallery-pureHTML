@@ -51,6 +51,10 @@ public class CreateAlbum extends HttpServlet{
 			response.sendRedirect(loginpath);
 			return;
 		}
+
+		request.setCharacterEncoding("UTF-8");
+		response.setContentType("text/html;charset=UTF-8");
+
 		String errorMessage = "";
 		boolean invalidInput = false;
 	
@@ -59,7 +63,7 @@ public class CreateAlbum extends HttpServlet{
 		
 		User user = (User) session.getAttribute("user");
 		username = user.getUsername();
-		albumTitle = StringEscapeUtils.escapeJava(request.getParameter("albumTitle"));
+		albumTitle = StringEscapeUtils.escapeJava(request.getParameter("albumTitle").trim());
 		
 		System.out.println(username);
 		System.out.println(albumTitle);

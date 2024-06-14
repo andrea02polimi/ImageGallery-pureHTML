@@ -56,6 +56,9 @@ public class AlbumRedirect extends HttpServlet{
 			response.sendRedirect(loginpath);
 			return;
 		}
+
+		request.setCharacterEncoding("UTF-8");
+		response.setContentType("text/html;charset=UTF-8");
 		
 		User user = (User) s.getAttribute("user");
 		

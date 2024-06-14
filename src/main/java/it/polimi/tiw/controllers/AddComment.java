@@ -50,6 +50,9 @@ public class AddComment extends HttpServlet{
 			response.sendRedirect(loginpath);
 			return;
 		}
+
+		request.setCharacterEncoding("UTF-8");
+		response.setContentType("text/html;charset=UTF-8");
 		
 		User user = (User) s.getAttribute("user");
     	
@@ -60,7 +63,7 @@ public class AddComment extends HttpServlet{
     	String albumId = null;
     	
     	imageId = request.getParameter("imageId");
-    	comment = request.getParameter("comment");
+    	comment = request.getParameter("comment").trim();
     	albumId = request.getParameter("albumId");
     	
     	
