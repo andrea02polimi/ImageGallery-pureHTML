@@ -31,6 +31,7 @@ public class ImageDAO {
                     image.setUser(result.getString("user"));
                     image.setTitle(result.getString("title"));
                     image.setDescription(result.getString("description"));
+                    image.setDate(result.getDate("date"));
                     return image;
                 }
             }

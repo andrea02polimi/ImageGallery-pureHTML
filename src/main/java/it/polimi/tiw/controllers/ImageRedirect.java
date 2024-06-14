@@ -1,7 +1,9 @@
 package it.polimi.tiw.controllers;
 
 import java.io.IOException;
+
 import java.sql.Connection;
+import java.util.Date;
 import java.sql.SQLException;
 import java.util.List;
 
@@ -99,6 +101,9 @@ public class ImageRedirect extends HttpServlet{
 		String albumTitle = null;
 		String imageTitle = null;
 		String imageDescription = null;
+		String imageUser = null;
+		String imageDate = null;
+		
 		
 		int albumId = 0;
 		
@@ -108,6 +113,8 @@ public class ImageRedirect extends HttpServlet{
 			albumTitle = album.getTitle();
 			imageTitle = image.getTitle();
 			imageDescription = image.getDescription();
+			imageUser = image.getUser();
+			imageDate = image.getDate().toString();
 			albumId = album.getIdAlbum();
 			comments = commentDAO.getCommentsByImage(Integer.parseInt(image_id));
 			
@@ -130,6 +137,8 @@ public class ImageRedirect extends HttpServlet{
 		ctx.setVariable("imageTitle", imageTitle);
 		ctx.setVariable("imageDescription", imageDescription);
 		ctx.setVariable("imagePath", imagePath);
+		ctx.setVariable("imageUser", imageUser);
+		ctx.setVariable("imageDate", imageDate);
 		ctx.setVariable("comments", comments);
 		ctx.setVariable("imageId", idImage);
 		ctx.setVariable("albumId", albumId);
