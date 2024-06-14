@@ -124,13 +124,9 @@ public class LoadImage extends HttpServlet{
 				String newPath = null;
 
 				InputStream fileContent = filePart.getInputStream();
-				byte[] hash = null;
 				try {
 					Files.copy(fileContent, file.toPath());
-					byte[] data = Files.readAllBytes(Paths.get(imagePath));
-					hash = MessageDigest.getInstance("SHA-256").digest(data);
-					String checksum = new BigInteger(1, hash).toString(16);
-					String newname = (Security.hashPassword(checksum + title + username + description)).replace("/", "").replace("\\", "").replace("+", "").replace("=", "");
+					String newname = title + "_" + username;
 					newPath = folderPath + newname + "." + FilenameUtils.getExtension(fileName);
 					File destination = new File(newPath);
 					file.renameTo(destination);
@@ -141,10 +137,6 @@ public class LoadImage extends HttpServlet{
 				catch (java.nio.file.FileAlreadyExistsException e) {
 					errorMsgCode = errorMsgCode + "6";
 					badRequest = true;
-				}
-				catch (NoSuchAlgorithmException e) {
-					response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Hash error");
-					e.printStackTrace();
 				}
 				catch (SQLException e) {
 					response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "DB error");
