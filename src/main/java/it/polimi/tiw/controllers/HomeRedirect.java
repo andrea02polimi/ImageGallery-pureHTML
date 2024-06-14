@@ -64,17 +64,9 @@ public class HomeRedirect extends HttpServlet{
 			my_albums = albumDAO.getAlbumsByUser(u.getUsername(), false);
 			other_albums = albumDAO.getAlbumsByUser(u.getUsername(), true);
 		}catch(SQLException e) {
-			System.out.println("erroreeeeeeeeeeee");
 			System.out.println(e);
 		}
-		//UserDAO uDao = new UserDAO(connection);
-		//List<ProjectStats> projects = null;
-		//try {
-			//projects = wDao.findProjects();
-		//} catch (SQLException e) {
-			// throw new ServletException(e);
-			//response.sendError(HttpServletResponse.SC_BAD_GATEWAY, "Failure in worker's project database extraction");
-		//}
+
 		String path = "/WEB-INF/home.html";
 		ServletContext servletContext = getServletContext();
 		final WebContext ctx = new WebContext(request, response, servletContext, request.getLocale());

@@ -44,17 +44,12 @@ public class Login extends HttpServlet{
 		templateResolver.setSuffix(".html");
 	}
 
-	//protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		//response.getWriter().append("Served at: ").append(request.getContextPath());
-	//}
-
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		
 		boolean missingCredentials = false;
 		
 		String usrn = null;
 		String pwd = null;
-		
 		
 		try {
 			usrn = StringEscapeUtils.escapeJava(request.getParameter("username"));
@@ -65,7 +60,6 @@ public class Login extends HttpServlet{
 			}
 
 		} catch (Exception e) {
-			// for debugging only e.printStackTrace();
 			response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Missing credential value");
 			return;
 		}
@@ -78,7 +72,6 @@ public class Login extends HttpServlet{
 				u = usr.checkCredentials(usrn, Security.hashPassword(pwd));
 			}
 		} catch (SQLException e) {
-			// throw new ServletException(e); for debugging
 			response.sendError(HttpServletResponse.SC_BAD_GATEWAY, "Failure in database credential checking");
 			response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Not Possible to check credentials");
 			System.out.println("DB errore");

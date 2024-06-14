@@ -14,8 +14,7 @@ public class CellDAO {
 	public CellDAO(Connection connection) {
 		this.connection = connection;
 	}
-	
-	//questi metodi sono per la tabella Cell
+
 	public int addImageIntoAlbum(int idImage, int idAlbum) throws SQLException {
 
 		connection.setAutoCommit(false);
@@ -59,9 +58,7 @@ public class CellDAO {
         }
         return code1 + code2;
 	}
-		
-	//UPDATE Cell SET position = position - 1 WHERE position > ?
-	//e ? ci passo come parametro l'indice della posizione eliminata 
+
 	public int alignPositions(int deletedPosition, int albumId) throws SQLException {
 		String query = "UPDATE Cell SET position = position - 1 where position > ? AND idAlbum = ?";
         int code = 0;
@@ -79,7 +76,7 @@ public class CellDAO {
                     pstatement.close();
                 }
             } catch (Exception e1) {
-                System.out.println("alignPosition error");
+                e1.printStackTrace();
             }
         }
         return code;

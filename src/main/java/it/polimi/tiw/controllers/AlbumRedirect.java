@@ -65,7 +65,6 @@ public class AlbumRedirect extends HttpServlet{
 		List<Image> albumImages = new ArrayList<>();
 		List<Integer> imagesId = new ArrayList<>();
 		Image image = null;
-		//int idImage = 0;
 		Boolean setVisible=false;
 		List<Album> albums = new ArrayList<>();
 				
@@ -96,7 +95,6 @@ public class AlbumRedirect extends HttpServlet{
 			e1.printStackTrace();
 		}
 		
-		
 		try {
 			imagesId = cellDAO.getIdImagesByAlbum(Integer.parseInt(album_id));
 			if(setVisible) {
@@ -112,7 +110,6 @@ public class AlbumRedirect extends HttpServlet{
 			// TODO Auto-generated catch block
 			e1.printStackTrace();
 		}
-		
 		
 		String req_start_position = request.getParameter("start_position");
 		if(req_start_position != null && !req_start_position.equals("")) {//start position deve essere (5*n)+1, forse conviene fare partire la posizione da 0 così controlliamo che sia un multiplo di 5
@@ -133,17 +130,6 @@ public class AlbumRedirect extends HttpServlet{
 			hasnext=1;
 		}
 		
-		/*for(int i=0; i<5; i++) {
-			try {
-				idImage = cellDAO.getIdImageByPosition(start_position+i, Integer.parseInt(album_id));
-				image = imageDAO.getImage(idImage);
-				albumImages.add(image);
-			} catch (NumberFormatException | SQLException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			}
-		}*/
-		
 		List<Image> sortedImagesList = null;
 		try {
 			sortedImagesList = imageDAO.getSortedImagesList(Integer.parseInt(album_id));
@@ -159,7 +145,6 @@ public class AlbumRedirect extends HttpServlet{
 			image = sortedImagesList.get(start_position + i - 1);
 			albumImages.add(image);
 		}
-		
 		
 		String title = null;
 		

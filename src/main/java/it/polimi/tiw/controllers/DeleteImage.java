@@ -79,7 +79,9 @@ public class DeleteImage extends HttpServlet{
         		
         		//devo ritornare all'album, per farlo mi serve l'id dell'album a cui apparteneva prima l'immagine
     			imageDAO.deleteImage(Integer.parseInt(imageId));
-    		}  		
+    		}else{
+				response.sendError(HttpServletResponse.SC_BAD_REQUEST, "It's not your image, you can't delete it!");
+			}
 		
     	} catch (NumberFormatException | SQLException e) {
 			// TODO Auto-generated catch block

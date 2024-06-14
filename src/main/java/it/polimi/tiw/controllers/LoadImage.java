@@ -84,12 +84,8 @@ public class LoadImage extends HttpServlet{
 		Part filePart = request.getPart("imageFile");
 
 		// We first check the parameter needed is present
-		System.out.println("title: " + title);
-		System.out.println("description: " + description);
-		System.out.println("file: " + filePart);
 		if(title == null || title.isEmpty()) {
 			errorMsgCode = errorMsgCode + "2";
-			System.out.println("titolo vuoto");
 			badRequest = true;
 		}
 		else {
@@ -106,24 +102,20 @@ public class LoadImage extends HttpServlet{
 		}
 		if(description == null || description.isEmpty()) {
 			errorMsgCode = errorMsgCode + "7";
-			System.out.println("desc vuota");
 			badRequest = true;
 		}
 		if (filePart == null || filePart.getSize() <= 0) {
 			errorMsgCode = errorMsgCode + "3";
-			System.out.println("no file");
 			badRequest = true;
 		}
 		else{
 			String contentType = filePart.getContentType();
-			System.out.println("Type " + contentType);
 			if (!contentType.startsWith("image")) {
 				errorMsgCode = errorMsgCode + "5";
 				badRequest = true;
 			}
 			else {
 				String fileName = Paths.get(filePart.getSubmittedFileName()).getFileName().toString();
-				System.out.println("Input Filename: " + fileName);
 
 				imagePath = folderPath + fileName;
 
@@ -145,7 +137,6 @@ public class LoadImage extends HttpServlet{
 					
 					ImageDAO imageDAO = new ImageDAO(connection);
 					imageDAO.uploadImage(username, title, description, newPath);
-					System.out.println("File saved correctly!");
 				}
 				catch (java.nio.file.FileAlreadyExistsException e) {
 					errorMsgCode = errorMsgCode + "6";
@@ -153,12 +144,10 @@ public class LoadImage extends HttpServlet{
 				}
 				catch (NoSuchAlgorithmException e) {
 					response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Hash error");
-					System.out.println("Hash error");
 					e.printStackTrace();
 				}
 				catch (SQLException e) {
 					response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "DB error");
-					System.out.println("Error in upload Image (DAO)");
 					e.printStackTrace();
 				}				
 			}

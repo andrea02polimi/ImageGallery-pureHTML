@@ -20,12 +20,7 @@ public class UserDAO {
             pstatement.setString(1, username);
             pstatement.setString(2, password);
             
-            System.out.println(username);
-            System.out.println(password);
-            
             try (ResultSet result = pstatement.executeQuery();) {
-            	
-            	System.out.println("ciaoiaociaociao");
             	
                 if (!result.isBeforeFirst()) // no results, credential check failed
                     return null;

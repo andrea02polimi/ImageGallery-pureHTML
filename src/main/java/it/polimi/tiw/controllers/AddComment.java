@@ -16,10 +16,8 @@ import org.thymeleaf.TemplateEngine;
 import org.thymeleaf.templatemode.TemplateMode;
 import org.thymeleaf.templateresolver.ServletContextTemplateResolver;
 
-import it.polimi.tiw.beans.Image;
 import it.polimi.tiw.beans.User;
 import it.polimi.tiw.dao.CommentDAO;
-import it.polimi.tiw.dao.ImageDAO;
 import it.polimi.tiw.utils.ConnectionHandler;
 
 @WebServlet("/AddComment")
@@ -56,9 +54,6 @@ public class AddComment extends HttpServlet{
 		User user = (User) s.getAttribute("user");
     	
     	CommentDAO commentDAO = new CommentDAO(connection);
-    	ImageDAO imageDAO = new ImageDAO(connection);
-    	
-    	Image image = null;
     	
     	String imageId = null;
     	String comment = null;
@@ -80,17 +75,6 @@ public class AddComment extends HttpServlet{
     			return;
     		}
     	}
-    	
-    	/*although is not possible create comment I need the image to load for image page*/
-    	try {
-			image = imageDAO.getImage(Integer.parseInt(imageId));
-		} catch (NumberFormatException e) {
-			response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Image's id must be an integer value");
-			return;
-		} catch (SQLException e) {
-			response.sendError(HttpServletResponse.SC_BAD_REQUEST, "DB error, unable to get image");
-			return;
-		}
 		
     	String ctxpath = getServletContext().getContextPath();
 		String path = ctxpath + "/ImageRedirect?idImage=" + imageId + "&" + "idAlbum=" + albumId;

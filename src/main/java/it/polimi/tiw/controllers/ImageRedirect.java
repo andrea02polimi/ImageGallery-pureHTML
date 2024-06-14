@@ -102,13 +102,10 @@ public class ImageRedirect extends HttpServlet{
 				canDelete = true;
 			}
 			
-			
 		} catch (NumberFormatException | SQLException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-		
-		
 		
 		String path = "/WEB-INF/image.html";
 		ServletContext servletContext = getServletContext();
@@ -127,8 +124,7 @@ public class ImageRedirect extends HttpServlet{
 		}		
 		templateEngine.process(path, ctx, response.getWriter());
 	}
-	
-	
+
 	public void destroy() {
 		try {
 			ConnectionHandler.closeConnection(connection);
