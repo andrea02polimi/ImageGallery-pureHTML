@@ -68,7 +68,7 @@ public class HomeRedirect extends HttpServlet{
 			my_albums = albumDAO.getAlbumsByUser(u.getUsername(), false);
 			other_albums = albumDAO.getAlbumsByUser(u.getUsername(), true);
 		}catch(SQLException e) {
-			System.out.println(e);
+			e.printStackTrace();
 		}
 
 		String path = "/WEB-INF/home.html";

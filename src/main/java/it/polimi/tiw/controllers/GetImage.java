@@ -22,7 +22,6 @@ public class GetImage extends HttpServlet{
 	
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		String imagePath = request.getParameter("imagePath");
-		System.out.println(imagePath);
 		
 		File file = new File(imagePath);
 																									

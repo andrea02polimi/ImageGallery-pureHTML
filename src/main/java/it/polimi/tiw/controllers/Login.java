@@ -74,7 +74,6 @@ public class Login extends HttpServlet{
 		} catch (SQLException e) {
 			response.sendError(HttpServletResponse.SC_BAD_GATEWAY, "Failure in database credential checking");
 			response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Not Possible to check credentials");
-			System.out.println("DB errore");
  		}
 		
 		// If the user exists, add info to the session and go to home page, otherwise

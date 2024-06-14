@@ -13,7 +13,6 @@ public class Security {
             byte[] hashedBytes = digest.digest(password.getBytes());
             return Base64.getEncoder().encodeToString(hashedBytes);
         } catch (NoSuchAlgorithmException e) {
-            System.out.println("error while hashing the password");
             return null;
         }
     }

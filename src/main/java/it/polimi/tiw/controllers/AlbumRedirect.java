@@ -74,7 +74,7 @@ public class AlbumRedirect extends HttpServlet{
 		try {
 			images = imageDAO.getImagesByUsername(user.getUsername());
 		} catch (SQLException e) {
-			System.out.println(e);
+			e.printStackTrace();
 		}
 		
 		AlbumDAO albumDAO = new AlbumDAO(connection);

@@ -65,9 +65,6 @@ public class CreateAlbum extends HttpServlet{
 		username = user.getUsername();
 		albumTitle = StringEscapeUtils.escapeJava(request.getParameter("albumTitle").trim());
 		
-		System.out.println(username);
-		System.out.println(albumTitle);
-		
 		UserDAO userDAO = new UserDAO(connection);
 		AlbumDAO albumDAO = new AlbumDAO(connection);
 		

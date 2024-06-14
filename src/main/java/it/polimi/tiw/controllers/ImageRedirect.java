@@ -134,7 +134,6 @@ public class ImageRedirect extends HttpServlet{
 		ctx.setVariable("imageId", idImage);
 		ctx.setVariable("albumId", albumId);
 		ctx.setVariable("canDelete", canDelete);
-		System.out.println(errorMsg);
 		if (errorMsg != null && errorMsg.equals("8")) {
 			ctx.setVariable("errorMsg", "Comment cannot be empty.");
 		}		
