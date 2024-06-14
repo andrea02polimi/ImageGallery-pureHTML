@@ -23,6 +23,7 @@ import it.polimi.tiw.beans.Comment;
 import it.polimi.tiw.beans.Image;
 import it.polimi.tiw.beans.User;
 import it.polimi.tiw.dao.AlbumDAO;
+import it.polimi.tiw.dao.CellDAO;
 import it.polimi.tiw.dao.CommentDAO;
 import it.polimi.tiw.dao.ImageDAO;
 import it.polimi.tiw.utils.ConnectionHandler;
@@ -65,10 +66,22 @@ public class ImageRedirect extends HttpServlet{
 		AlbumDAO albumDAO = new AlbumDAO(connection);
 		ImageDAO imageDAO = new ImageDAO(connection);
 		CommentDAO commentDAO = new CommentDAO(connection);
+		CellDAO cellDAO = new CellDAO(connection);
 		
 		String album_id = request.getParameter("idAlbum");
 		String image_id = request.getParameter("idImage");
 		String imagePath = "";
+		
+		try {
+			if(!cellDAO.getIdImagesByAlbum(Integer.parseInt(album_id)).contains(Integer.parseInt(image_id))) {
+				response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Image not in this album");
+				return;
+			}
+		} catch (NumberFormatException | SQLException e2) {
+			// TODO Auto-generated catch block
+			e2.printStackTrace();
+		}
+		
 		try {
 			imagePath = imageDAO.getImage(Integer.parseInt(image_id)).getPath();
 		} catch (SQLException | NumberFormatException e1) {
