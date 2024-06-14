@@ -35,7 +35,7 @@
 				<div class="row">
 					<h2 class="text-center mt-3">Album Name: <span th:text="${album_name}">album_name</span> </h2>
 				</div>
-				<div class="row">
+				<div class="row mb-3">
 					<table style="table-layout: fixed; width: 100%;">
 						<tr>
 							<td style="width: 10%">
@@ -45,6 +45,7 @@
 							</td>
 							<td  style="width: 16%" th:each="image: ${album_images}">
 								<div th:if="${image!=null}">
+									<h5 class="mt-5" th:text="${image.getTitle()}"></h5>
 									<a th:href="@{./ImageRedirect(idImage=${image.idImage}, idAlbum=${#httpServletRequest.getParameter('idAlbum')})}">
 										<img class="img-thumbnail" th:src="@{./GetImage(imagePath=${image.getPath()})}">
 									</a>
