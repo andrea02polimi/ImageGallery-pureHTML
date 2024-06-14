@@ -100,7 +100,8 @@ public class AddImageToAlbum extends HttpServlet{
 		CellDAO cellDAO = new CellDAO(connection);
 		
 		try {
-			cellDAO.addImageIntoAlbum(idImage, idAlbum);
+			int position = cellDAO.getLastPosition(idAlbum);
+			cellDAO.addImageInAlbum(idAlbum,idImage,position+1);
 		} catch (SQLException e) {
 			response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Unable to add image into album");
 		}
