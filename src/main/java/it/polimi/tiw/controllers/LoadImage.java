@@ -92,23 +92,16 @@ public class LoadImage extends HttpServlet{
 			badRequest = true;
 		}
 		else {
+			if(title.contains(" ") || title.contains("+") || title.contains("%") || title.contains("/") || 
+	        		title.contains("\\") || title.contains(",") || title.contains(".") || title.contains("<")
+	        		|| title.contains(">") || title.contains(":") || title.contains("\"") || title.contains("|") || 
+	        		title.contains("?") || title.contains("*") || title.contains("=")) {
+					errorMsgCode = errorMsgCode + "4";
+					badRequest = true;
+				}
 			ImageDAO imageDAO = new ImageDAO(connection);
 			try {
-				if (imageDAO.titleUsed(username, title.replace(" ", "")
-						.replace("+", "")
-						.replace("%", "")
-						.replace("/", "")
-						.replace("\\", "")
-						.replace(",", "")
-						.replace(".", "")
-						.replace("<", "")
-						.replace(">", "")
-						.replace(":", "")
-						.replace("=", "")	
-						.replace("\"", "")
-						.replace("|", "")
-						.replace("?", "")
-						.replace("*", ""))) {
+				if (imageDAO.titleUsed(username, title)) {
 					errorMsgCode = errorMsgCode + "4";
 					badRequest = true;
 				}
@@ -131,7 +124,7 @@ public class LoadImage extends HttpServlet{
 				errorMsgCode = errorMsgCode + "5";
 				badRequest = true;
 			}
-			else {
+			if(!badRequest) {
 				String fileName = Paths.get(filePart.getSubmittedFileName()).getFileName().toString();
 
 				imagePath = folderPath + fileName;
