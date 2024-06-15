@@ -84,7 +84,7 @@ public class HomeRedirect extends HttpServlet{
 				String em = ""; // Error Message for load image part
 				if (errorMessageCode.indexOf("2") != -1) em = em + "Missing title.\n";
 				if (errorMessageCode.indexOf("3") != -1) em = em + "Missing image file.\n";
-				if (errorMessageCode.indexOf("4") != -1) em = em + "Title not available.\n";
+				if (errorMessageCode.indexOf("4") != -1) em = em + "Title not valid.\n";
 				if (errorMessageCode.indexOf("5") != -1) em = em + "Wrong file format.\n";
 				if (errorMessageCode.indexOf("6") != -1) em = em + "File name not permitted.\n";
 				if (errorMessageCode.indexOf("7") != -1) em = em + "Description cannot be empty.\n";

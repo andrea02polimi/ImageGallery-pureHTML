@@ -94,7 +94,21 @@ public class LoadImage extends HttpServlet{
 		else {
 			ImageDAO imageDAO = new ImageDAO(connection);
 			try {
-				if (imageDAO.titleUsed(username, title)) {
+				if (imageDAO.titleUsed(username, title.replace(" ", "")
+						.replace("+", "")
+						.replace("%", "")
+						.replace("/", "")
+						.replace("\\", "")
+						.replace(",", "")
+						.replace(".", "")
+						.replace("<", "")
+						.replace(">", "")
+						.replace(":", "")
+						.replace("=", "")	
+						.replace("\"", "")
+						.replace("|", "")
+						.replace("?", "")
+						.replace("*", ""))) {
 					errorMsgCode = errorMsgCode + "4";
 					badRequest = true;
 				}

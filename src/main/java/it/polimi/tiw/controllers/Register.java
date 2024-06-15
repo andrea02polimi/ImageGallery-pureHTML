@@ -73,6 +73,14 @@ public class Register extends HttpServlet{
 			errorMessage = errorMessage + "Missing value.\n";
 			wrongInput = true;
 		}
+		
+		if(usrn.contains(" ") || usrn.contains("+") || usrn.contains("%") || usrn.contains("/") || 
+        		usrn.contains("\\") || usrn.contains(",") || usrn.contains(".") || usrn.contains("<")
+        		|| usrn.contains(">") || usrn.contains(":") || usrn.contains("\"") || usrn.contains("|") || 
+        		usrn.contains("?") || usrn.contains("*") || usrn.contains("=")){
+			errorMessage = errorMessage + "Invalid Username.\n";
+			wrongInput = true;
+        }
 	
 		if (!(email == null || email.isEmpty()) && !checkEmailFormat(email)) {
 			errorMessage = errorMessage + "Invalid email.\n";

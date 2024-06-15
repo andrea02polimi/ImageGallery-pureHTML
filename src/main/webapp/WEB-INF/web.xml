@@ -23,7 +23,7 @@
   
   <context-param>
     <param-name>uploadPath</param-name>
-    <param-value>/Users/andreazhang/Documents/TIWuploads/</param-value>
+    <param-value>/home/leonardo/Immagini/TIWuploads/</param-value>
   </context-param>
 
 	<error-page>
