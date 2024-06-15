@@ -55,11 +55,19 @@ public class Register extends HttpServlet{
 		String usrn = null;
 		String pwd = null;
 		String rpwd = null;
-			
-		usrn = StringEscapeUtils.escapeJava(request.getParameter("username").trim());
-		email = StringEscapeUtils.escapeJava(request.getParameter("email").trim());
-		pwd = StringEscapeUtils.escapeJava(request.getParameter("pwd").trim());
-		rpwd = StringEscapeUtils.escapeJava(request.getParameter("rpwd").trim());
+
+		if(request.getParameter("username") != null){
+			usrn = StringEscapeUtils.escapeJava(request.getParameter("username"));
+		}
+		if(request.getParameter("email") != null){
+			email = StringEscapeUtils.escapeJava(request.getParameter("email"));
+		}
+		if(request.getParameter("pwd") != null){
+			pwd = StringEscapeUtils.escapeJava(request.getParameter("pwd"));
+		}
+		if(request.getParameter("rpwd") != null){
+			rpwd = StringEscapeUtils.escapeJava(request.getParameter("rpwd"));
+		}
 				
 		if (usrn == null || email == null || pwd == null || rpwd == null || usrn.isEmpty() || email.isEmpty() || pwd.isEmpty() || rpwd.isEmpty()) {
 			errorMessage = errorMessage + "Missing value.\n";

@@ -63,7 +63,10 @@ public class AddComment extends HttpServlet{
     	String albumId = null;
     	
     	imageId = request.getParameter("imageId");
-    	comment = request.getParameter("comment").trim();
+    	comment = request.getParameter("comment");
+		if(comment != null) {
+			comment = comment.trim();
+		}
     	albumId = request.getParameter("albumId");
     	
     	
