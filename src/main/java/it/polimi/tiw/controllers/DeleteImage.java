@@ -81,6 +81,7 @@ public class DeleteImage extends HttpServlet{
     			imageDAO.deleteImage(Integer.parseInt(imageId));
     		}else{
 				response.sendError(HttpServletResponse.SC_BAD_REQUEST, "It's not your image, you can't delete it!");
+				return;
 			}
 		
     	} catch (NumberFormatException | SQLException e) {
