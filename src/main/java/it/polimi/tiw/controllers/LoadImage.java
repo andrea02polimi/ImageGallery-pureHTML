@@ -92,7 +92,7 @@ public class LoadImage extends HttpServlet{
 			badRequest = true;
 		}
 		else {
-			if(title.contains(" ") || title.contains("+") || title.contains("%") || title.contains("/") || 
+			if(title.contains("+") || title.contains("%") || title.contains("/") || 
 	        		title.contains("\\") || title.contains(",") || title.contains(".") || title.contains("<")
 	        		|| title.contains(">") || title.contains(":") || title.contains("\"") || title.contains("|") || 
 	        		title.contains("?") || title.contains("*") || title.contains("=")) {
