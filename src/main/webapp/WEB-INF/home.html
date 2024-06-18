@@ -11,7 +11,7 @@
 				<div class="container">
 					<a class="navbar-brand">Gestore di Immagini</a>
 					<div class="btn-nav">
-	                	<a class="btn btn-danger btn-small navbar-btn" href="/ProgettoTIW2024-GestioneImmagini/Logout">Logout</a>
+	                	<a class="btn btn-danger btn-small navbar-btn" href="./Logout">Logout</a>
 	                </div>
 	            </div>
 			</nav>
@@ -23,9 +23,9 @@
 					<div class="col-3 border rounded">
 						<h4 class="mb-3 mt-3">Load new Image</h4>
 						<form action="LoadImage" method="POST" enctype="multipart/form-data">
-							<input type="text" class="form-control mb-3" placeholder="Insert image title" name="imageTitle">
-							<input type="text" class="form-control mb-3"placeholder="Insert image description" name="imageDescription">
-							<input class="form-control mb-3" type="file" id="formFile" name="imageFile">
+							<input type="text" class="form-control mb-3" placeholder="Insert image title" name="imageTitle" required>
+							<input type="text" class="form-control mb-3"placeholder="Insert image description" name="imageDescription" required>
+							<input class="form-control mb-3" type="file" id="formFile" name="imageFile" required>
 							<button type="submit" class="btn btn-primary mb-3">Load Image</button>
 							<p style="white-space: pre" class="text-danger mt-2" th:text="${errorMsgImg}"></p>
 						</form>
@@ -35,7 +35,7 @@
 	                	<div class="container mb-3">
 	                		<form action="CreateAlbum" method="POST">
 		                		<div class="row">
-		                			<div class="col-7"><input type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Album Title" name="albumTitle"></div>
+		                			<div class="col-7"><input type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Album Title" name="albumTitle" required></div>
 		                			<div class="col-5"><button type="submit" class="btn btn-primary">Create Album</button></div>
 		                			<p style="white-space: pre" class="text-danger mt-2" th:text="${errorMsg}"></p>
 		                		</div>
