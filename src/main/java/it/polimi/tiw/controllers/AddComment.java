@@ -57,6 +57,7 @@ public class AddComment extends HttpServlet{
 		User user = (User) s.getAttribute("user");
     	
     	CommentDAO commentDAO = new CommentDAO(connection);
+		ImageDAO imageDAO = new ImageDAO(connection);
     	
     	String imageId = null;
     	String comment = null;
@@ -66,6 +67,13 @@ public class AddComment extends HttpServlet{
     	comment = request.getParameter("comment");
 		if(comment != null) {
 			comment = comment.trim();
+		}
+		if (imageDAO.getImage(Integer.parseInt(imageId)) == null) {
+				response.sendError(HttpServletResponse.SC_NOT_FOUND, "Image not found");
+				return;
+			}
+		} catch (NumberFormatException | SQLException e1) {
+			System.out.println("Errore image DAO");
 		}
     	albumId = request.getParameter("albumId");
     	
