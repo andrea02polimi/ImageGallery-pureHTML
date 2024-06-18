@@ -75,25 +75,32 @@ public class ImageRedirect extends HttpServlet{
 		String album_id = request.getParameter("idAlbum");
 		String image_id = request.getParameter("idImage");
 		String imagePath = "";
+
+		int idImage;
+		int idAlbum;
+
+		try {
+			idImage = Integer.parseInt(image_id);
+			idAlbum = Integer.parseInt(album_id);
+		} catch (NumberFormatException e) {
+			response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Invalid album or image id");
+			return;
+		}
 		
 		try {
-			if(!cellDAO.getIdImagesByAlbum(Integer.parseInt(album_id)).contains(Integer.parseInt(image_id))) {
+			if(!cellDAO.getIdImagesByAlbum(idAlbum).contains(idImage)) {
 				response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Image not in this album");
 				return;
 			}
-		} catch (NumberFormatException | SQLException e2) {
-			// TODO Auto-generated catch block
-			e2.printStackTrace();
+		} catch ( SQLException e1) {
+			System.out.println("Errore db non è possibile ottenere le immagini dell'album");
 		}
 		
 		try {
-			imagePath = imageDAO.getImage(Integer.parseInt(image_id)).getPath();
-		} catch (SQLException | NumberFormatException e1) {
-			// TODO Auto-generated catch block
-			e1.printStackTrace();
+			imagePath = imageDAO.getImage(idImage).getPath();
+		} catch (SQLException e2) {
+			System.out.println("Errore db impossibile ottenere il path dell'immagine");
 		}
-		
-		int idImage = Integer.parseInt(image_id);
 		
 		List<Comment> comments = null;
 		
@@ -107,26 +114,25 @@ public class ImageRedirect extends HttpServlet{
 		int albumId = 0;
 		
 		try {
-			Album album = albumDAO.getAlbumByID(Integer.parseInt(album_id));
-			Image image = imageDAO.getImage(Integer.parseInt(image_id));
+			Album album = albumDAO.getAlbumByID(idAlbum);
+			Image image = imageDAO.getImage(idImage);
 			albumTitle = album.getTitle();
 			imageTitle = image.getTitle();
 			imageDescription = image.getDescription();
 			imageUser = image.getUser();
 			imageDate = image.getDate().toString();
 			albumId = album.getIdAlbum();
-			comments = commentDAO.getCommentsByImage(Integer.parseInt(image_id));
+			comments = commentDAO.getCommentsByImage(idImage);
 			
-			String userWhoDeleteAlbum = albumDAO.getUserOfAlbum(Integer.parseInt(album_id));
-			String userWhoDeleteImage = imageDAO.getUserOfImage(Integer.parseInt(image_id));
+			String userWhoDeleteAlbum = albumDAO.getUserOfAlbum(idAlbum);
+			String userWhoDeleteImage = imageDAO.getUserOfImage(idImage);
 			
 			if(user.getUsername().contentEquals(userWhoDeleteImage) && user.getUsername().contentEquals(userWhoDeleteAlbum)) {
 				canDelete = true;
 			}
 			
-		} catch (NumberFormatException | SQLException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+		} catch (SQLException e3) {
+			System.out.println("Errore db");
 		}
 		
 		String path = "/WEB-INF/image.html";

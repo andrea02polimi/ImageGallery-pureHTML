@@ -46,7 +46,6 @@ public class HomeRedirect extends HttpServlet{
 	}
 
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		// If the user is not logged in (not present in session) redirect to the login
 		String loginpath = getServletContext().getContextPath() + "/index.html";
 		HttpSession s = request.getSession();
 		if (s.isNew() || s.getAttribute("user") == null) {
@@ -68,7 +67,7 @@ public class HomeRedirect extends HttpServlet{
 			my_albums = albumDAO.getAlbumsByUser(u.getUsername(), false);
 			other_albums = albumDAO.getAlbumsByUser(u.getUsername(), true);
 		}catch(SQLException e) {
-			e.printStackTrace();
+			System.out.println("Errore bd mentre si sta estraendo gli album");
 		}
 
 		String path = "/WEB-INF/home.html";
