@@ -18,6 +18,7 @@ import org.thymeleaf.templateresolver.ServletContextTemplateResolver;
 
 import it.polimi.tiw.beans.User;
 import it.polimi.tiw.dao.CommentDAO;
+import it.polimi.tiw.dao.ImageDAO;
 import it.polimi.tiw.utils.ConnectionHandler;
 
 @WebServlet("/AddComment")
@@ -68,10 +69,12 @@ public class AddComment extends HttpServlet{
 		if(comment != null) {
 			comment = comment.trim();
 		}
-		if (imageDAO.getImage(Integer.parseInt(imageId)) == null) {
-				response.sendError(HttpServletResponse.SC_NOT_FOUND, "Image not found");
-				return;
-			}
+		
+		try {
+			if (imageDAO.getImage(Integer.parseInt(imageId)) == null) {
+					response.sendError(HttpServletResponse.SC_NOT_FOUND, "Image not found");
+					return;
+				}
 		} catch (NumberFormatException | SQLException e1) {
 			System.out.println("Errore image DAO");
 		}
