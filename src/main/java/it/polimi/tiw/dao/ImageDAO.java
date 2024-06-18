@@ -88,7 +88,7 @@ public class ImageDAO {
             pstatement.setString(1, username);
             try (ResultSet result = pstatement.executeQuery();) {
                 if (!result.isBeforeFirst())
-                    return null;
+                    return images;
                 else {
                 	
                     while(result.next()) {

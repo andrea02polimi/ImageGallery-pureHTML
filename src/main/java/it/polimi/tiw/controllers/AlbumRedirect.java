@@ -64,7 +64,7 @@ public class AlbumRedirect extends HttpServlet{
 		
 		ImageDAO imageDAO = new ImageDAO(connection);
 				
-		List<Image> images = null;
+		List<Image> images = new ArrayList<>();
 		List<Image> albumImages = new ArrayList<>();
 		List<Integer> imagesId = new ArrayList<>();
 		Image image = null;
@@ -74,7 +74,7 @@ public class AlbumRedirect extends HttpServlet{
 		try {
 			images = imageDAO.getImagesByUsername(user.getUsername());
 		} catch (SQLException e) {
-			e.printStackTrace();
+			System.out.println("Errore db, non si riesce a ottenere le immagini dell'utente");
 		}
 		
 		AlbumDAO albumDAO = new AlbumDAO(connection);
@@ -85,38 +85,63 @@ public class AlbumRedirect extends HttpServlet{
 		int hasnext = 0;
 		
 		String album_id = request.getParameter("idAlbum");
+
+		int idAlbum;
+		try {
+			idAlbum = Integer.parseInt(album_id);
+		} catch (NumberFormatException e) {
+			response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Invalid album id");
+			return;
+		}
+
+		String title = null;
+
+		try {
+			Album album = albumDAO.getAlbumByID(idAlbum);
+			title = album.getTitle();
+			if(title == null || title.isEmpty()) {
+				response.sendError(HttpServletResponse.SC_NOT_FOUND, "Album not found");
+			}
+		} catch (SQLException e) {
+			System.out.println("Errore db mentre si sta cercando l'album");
+		}
 		
 		try {
 			albums = albumDAO.getAlbumsByUser(user.getUsername(), false);
-			for(int i = 0; i<albums.size();i++) {
-				if(albums.get(i).getIdAlbum()==Integer.parseInt(album_id)) {
-					setVisible = true;
-				}
-			}
-		} catch (NumberFormatException | SQLException e1) {
-			// TODO Auto-generated catch block
-			e1.printStackTrace();
+            for (Album album : albums) {
+                if (album.getIdAlbum() == idAlbum) {
+                    setVisible = true;
+                    break;
+                }
+            }
+		} catch (SQLException e1) {
+			System.out.println("Errore db, non si riesce a ottenere gli album dell'utente");
 		}
 		
 		try {
-			imagesId = cellDAO.getIdImagesByAlbum(Integer.parseInt(album_id));
+			imagesId = cellDAO.getIdImagesByAlbum(idAlbum);
 			if(setVisible) {
-				for(int i=0; i<imagesId.size(); i++) {
-					for(int j=0; j<images.size(); j++) {
-						if(imagesId.get(i)==images.get(j).getIdImage()) {
-							images.remove(j);
-						}
-					}
-				}
+                for (Integer integer : imagesId) {
+                    for (int j = 0; j < images.size(); j++) {
+                        if (integer == images.get(j).getIdImage()) {
+                            images.remove(j);
+                        }
+                    }
+                }
 			}
-		} catch (NumberFormatException | SQLException e1) {
-			// TODO Auto-generated catch block
-			e1.printStackTrace();
+		} catch (SQLException e1) {
+			System.out.println("Errore db, non si riescono a ottenere le immagini dentro un album");
 		}
 		
 		String req_start_position = request.getParameter("start_position");
-		if(req_start_position != null && !req_start_position.equals("")) {//start position deve essere (5*n)+1, forse conviene fare partire la posizione da 0 così controlliamo che sia un multiplo di 5
-			start_position = Integer.parseInt(req_start_position);
+		if(req_start_position != null && !req_start_position.equals("")) {
+			try {
+				start_position = Integer.parseInt(req_start_position);
+			} catch (NumberFormatException e) {
+				response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Invalid start_position");
+				return;
+			}
+
 			try {
 				if (start_position % 5 != 1 || start_position > Integer.parseInt(cellDAO.getAlbumSize(Integer.parseInt(album_id)))){
 					response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Bad request");
@@ -129,16 +154,15 @@ public class AlbumRedirect extends HttpServlet{
 			}
 			
 		}
-		if(start_position+5<=imagesId.size()) {
+		if(start_position + 5 <= imagesId.size()) {
 			hasnext=1;
 		}
 		
-		List<Image> sortedImagesList = null;
+		List<Image> sortedImagesList = new ArrayList<>();
 		try {
 			sortedImagesList = imageDAO.getSortedImagesList(Integer.parseInt(album_id));
 		} catch (SQLException e1) {
-			// TODO Auto-generated catch block
-			e1.printStackTrace();
+			System.out.println("Errore db, non è stato possibile ottenere la lista delle immagini sortate");
 		}
 		int n = (sortedImagesList.size()/5) + 1;
 		while(sortedImagesList.size()<=5*n) {
@@ -147,19 +171,6 @@ public class AlbumRedirect extends HttpServlet{
 		for(int i=0; i<5; i++) {
 			image = sortedImagesList.get(start_position + i - 1);
 			albumImages.add(image);
-		}
-		
-		String title = null;
-		
-		try {
-			Album album = albumDAO.getAlbumByID(Integer.parseInt(album_id));
-			title = album.getTitle();
-			if(title == null || title.isEmpty()) {
-				response.sendError(HttpServletResponse.SC_NOT_FOUND, "Album not found");
-			}
-		} catch (NumberFormatException | SQLException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
 		}
 		
 		String path = "/WEB-INF/album.html";
