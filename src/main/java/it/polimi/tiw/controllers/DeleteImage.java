@@ -64,10 +64,9 @@ public class DeleteImage extends HttpServlet{
     	imageIdParam = request.getParameter("imageId");
     	albumIdParam = request.getParameter("albumId");
 
-		int idAlbum;
+		
 		int idImage;
 		try {
-			idAlbum = Integer.parseInt(albumIdParam);
 			idImage = Integer.parseInt(imageIdParam);
 		} catch (NumberFormatException e) {
 			response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Invalid album or image id");
