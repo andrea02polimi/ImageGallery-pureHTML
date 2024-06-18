@@ -9,7 +9,7 @@
 		<body>
 			<nav class="navbar navbar-expand-lg bg-body-tertiary">
 				<div class="container">
-					<a class="navbar-brand" href="">Gestore di Immagini</a>
+					<a class="navbar-brand">Gestore di Immagini</a>
 					<div class="btn-nav">
 	                	<a class="btn btn-danger btn-small navbar-btn" href="/ProgettoTIW2024-GestioneImmagini/Logout">Logout</a>
 	                </div>
@@ -17,7 +17,7 @@
 			</nav>
 			<div class="container">
 				<h2 class="text-center mt-3">Home Page</h2>
-				<h5 class="text-center mt-3">Welcome back, <span th:text="${boss}">Guest</span>!</h5>
+				<h5 class="text-center mt-3">Welcome <span th:text="${boss}">Guest</span>!</h5>
 				<br>
 				<div class="row">
 					<div class="col-3 border rounded">
@@ -46,7 +46,7 @@
 						</ul>
 					</div>
 					<div class="col-4">
-						<h3>Other users's Albums</h3>
+						<h3>Other users' Albums</h3>
 						<ul class="list-group list-group-flush">
 						  <li class="list-group-item" th:each="album : ${other_albums}"> <a th:href="@{./AlbumRedirect(idAlbum=${album.getIdAlbum()})}"> <span th:text="${album.title}"> </span> </a></li>
 						</ul>
